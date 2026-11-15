@@ -53,8 +53,8 @@ Source: [https://github.com/PeterPonyu/liora-ui](https://github.com/PeterPonyu/l
 
 | Page | Description | External Link |
 |------|-------------|---------------|
-| Datasets | Browse scATAC-seq and scRNA-seq datasets | [iAODE Datasets](https://peterponyu.github.io/iAODE/datasets/) |
-| Explorer | Trajectory continuity visualization | [iAODE Explorer](https://peterponyu.github.io/iAODE/explorer/explorer/) |
+| Datasets | Browse scATAC-seq and scRNA-seq datasets | [iAODE Datasets](https://peterponyu.github.io/scportal/datasets/) |
+| Explorer | Trajectory continuity visualization | [iAODE Explorer](https://peterponyu.github.io/scportal/explorer/) |
 | Benchmarks | Model evaluation results | [LAIOR Dashboard](https://peterponyu.github.io/liora-ui/) |
 | Models | Model catalog with documentation | [LAIOR Models](https://peterponyu.github.io/liora-ui/models/) |
 
