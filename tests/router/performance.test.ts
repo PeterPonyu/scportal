@@ -38,9 +38,10 @@ function fixture(): RouterInput {
 
 // Keep a hard wall-clock bound while leaving enough headroom for shared CI runners.
 // The fixture and replicate count remain fixed, so this still catches material regressions.
-const performanceBudgetMs = 3000
+// GitHub's machines needed 2.3 to 3.05 s for the first run in December 2026, with the same code.
+const performanceBudgetMs = 5000
 
-test('routes an exact production-size fixture deterministically within the Router budget', { timeout: 8000 }, () => {
+test('routes an exact production-size fixture deterministically within the Router budget', { timeout: 15000 }, () => {
   const input = fixture()
   assert.equal(input.datasets.length, 50)
   assert.equal(input.methods.length, 25)
