@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 
 import { BASE_URL, PUBLIC_ROUTES, SITE_URL } from '../../config/site.ts'
-import { getResourceLink, getRouteDestinations, normalizeCanonicalUrl, publicGraphResources, resourcesUrl } from '../../app/utils/publicGraph.ts'
+import { sites } from '../../app/utils/catalog.ts'
+
+const read = (name: string) => JSON.parse(readFileSync(new URL(`../../${name}`, import.meta.url), 'utf8'))
+const manifest = read('public-graph.manifest.json') as { sites: { id: string, availability: string, canonical_url: string | null }[], resources: unknown[] }
+const routes = read('public-graph.routes.json') as Record<string, string[]>
 
 describe('public route contract', () => {
   it('keeps the public portal routes including AutoSelect', () => {
@@ -14,20 +19,22 @@ describe('public route contract', () => {
     assert.equal(SITE_URL, 'https://peterponyu.github.io/scportal/')
   })
 
-  it('derives route destinations from route IDs and normalizes root URLs', () => {
-    const destinations = getRouteDestinations('benchmarks')
-    assert.ok(destinations.some((destination) => destination.id === 'scccvgben_atlas'))
-    assert.ok(destinations.every((destination) => destination.href.endsWith('/')))
-    assert.equal(normalizeCanonicalUrl('https://example.org/root'), 'https://example.org/root/')
-    assert.equal(normalizeCanonicalUrl('https://example.org/root///'), 'https://example.org/root/')
+  it('names the sites that each page must link to, and all of them are public', () => {
+    assert.deepEqual(Object.keys(routes).sort(), ['autoselect', 'benchmarks', 'datasets', 'explorer', 'models'])
+    assert.ok(routes.benchmarks!.includes('scccvgben_atlas'))
+    for (const id of new Set(Object.values(routes).flat())) {
+      const site = manifest.sites.find((entry) => entry.id === id)
+      assert.equal(site?.availability, 'public', id)
+      assert.match(site!.canonical_url!, /^https:\/\/peterponyu\.github\.io\/.+\/$/)
+    }
   })
 
-  it('lists no resource that visitors cannot open', () => {
-    assert.deepEqual(publicGraphResources, [])
-    assert.throws(() => getResourceLink('model_router'), /missing resource/)
+  it('has the same site addresses in the index as in the public graph', () => {
+    const pairs = { home: 'homepage', scportal: 'scportal', iaode: 'iaode_pages', laior: 'liora_benchmarks', mccvae: 'mccvae', cards: 'scccvgben', atlas: 'scccvgben_atlas', gahib: 'gahib_site' }
+    for (const [id, graphId] of Object.entries(pairs)) {
+      assert.equal(sites[id]?.href, manifest.sites.find((entry) => entry.id === graphId)?.canonical_url, id)
+    }
   })
 
-  it('points to the index of all data sets, metrics and methods on the homepage', () => {
-    assert.equal(resourcesUrl, 'https://peterponyu.github.io/resources/')
-  })
+  it('lists no resource that visitors cannot open', () => assert.deepEqual(manifest.resources, []))
 })

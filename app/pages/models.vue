@@ -1,129 +1,110 @@
 <template>
-  <div class="min-h-screen">
-    <!-- Header -->
-    <div class="relative overflow-hidden border-b border-dark-800 bg-dark-900 py-12 sm:py-16">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-purple-500/70 to-transparent" />
-      <div class="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-purple-600/10 blur-3xl" />
-      <div class="container relative mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-2 text-dark-300 text-sm mb-4">
-          <NuxtLink to="/" class="hover:text-white transition-colors">Home</NuxtLink>
-          <span class="text-dark-400">/</span>
-          <span class="text-white">Models</span>
+  <div class="f-wrap" data-kind="methods">
+    <div class="f-head-block s-head">
+      <h1>{{ ownMethods.length }} methods, and {{ baselines.length }} to compare them with</h1>
+      <p class="f-lead">Each of the {{ ownMethods.length }} has an article, a package and its code. The benchmark sites compare them with other methods, graph encoders and cell graphs.</p>
+    </div>
+
+    <div class="f-stage">
+      <div class="f-filter s-first">
+        <div class="f-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+          <input v-model="address.q" type="search" autocomplete="off" spellcheck="false" placeholder="Name or idea, such as graph" aria-label="Search the methods">
         </div>
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
-          Model Catalog
-        </h1>
-        <p class="text-dark-300 max-w-2xl text-lg">
-          Review 23 single-cell analysis models across 6 categories, then open the benchmark details you need.
-        </p>
+        <div class="f-seg" role="group" aria-label="Compared on">
+          <button v-for="one in places" :key="one.id" type="button" :aria-pressed="address.site === one.id" @click="address.site = one.id">{{ one.name }}</button>
+        </div>
       </div>
+      <MethodMap :fits="fits" :picked="address.group" :site="address.site" @group="address.group = address.group === $event ? '' : $event" @open="open" />
     </div>
 
-    <!-- Content -->
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <!-- Filter Tabs -->
-      <div class="flex flex-wrap gap-2 mb-8">
-        <button
-          v-for="category in categories"
-          :key="category.id"
-          type="button"
-          @click="activeCategory = category.id"
-          class="px-4 py-2 rounded-lg text-sm font-medium transition-all"
-          :class="activeCategory === category.id
-            ? 'bg-purple-600 text-white'
-            : 'bg-dark-100 dark:bg-dark-800 text-dark-600 dark:text-dark-300 hover:bg-dark-200 dark:hover:bg-dark-700'"
-        >
-          {{ category.name }}
-        </button>
-      </div>
+    <p class="s-count s-sum" role="status"><span><b class="f-num">{{ methods }}</b> {{ methods === 1 ? 'method' : 'methods' }}<template v-if="further.length">, <b class="f-num">{{ further.length }}</b> {{ further.length === 1 ? 'package' : 'packages' }} without an article</template></span> <button v-if="address.q || address.group || address.site" type="button" class="f-link" @click="address.q = address.group = address.site = ''">Show all</button></p>
 
-      <!-- Model Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-        <article
-          v-for="model in filteredModels"
-          :key="model.slug"
-          class="flex flex-col rounded-2xl border border-dark-200 dark:border-dark-800 bg-white dark:bg-dark-900 p-6"
-        >
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <h3 class="text-lg font-semibold text-dark-900 dark:text-white">{{ model.name }}</h3>
-            <span class="inline-flex shrink-0 px-2 py-1 text-xs font-medium rounded-md bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300">
-              {{ categoryName(model.category) }}
-            </span>
-          </div>
-          <p class="text-sm font-medium text-dark-700 dark:text-dark-300 mb-1">{{ model.title }}</p>
-          <p class="text-sm text-dark-600 dark:text-dark-400 mb-4 flex-1">
-            {{ model.description }}
-          </p>
-          <SiteLinks :links="[{ label: 'LAIOR Benchmarks', href: model.href }, ...model.links]" />
-        </article>
+    <section v-if="own.length" aria-labelledby="own">
+      <h2 id="own">Methods with an article</h2>
+      <div class="f-tablebox">
+        <table class="f-table is-stack s-own">
+          <thead><tr><th>Method</th><th>Article</th><th>Paper and code</th></tr></thead>
+          <tbody v-for="topic in own" :key="topic.name">
+            <tr class="is-group"><th colspan="3" scope="rowgroup">{{ topic.name }}</th></tr>
+            <tr v-for="method in topic.methods" :id="slug(method.id)" :key="method.id">
+              <td class="is-id"><i class="f-well" aria-hidden="true" /><MarkedText :text="method.id" :query="address.q" /></td>
+              <td class="is-main"><MarkedText :text="method.title" :query="address.q" /><br><span class="s-facts">{{ method.journal }}, {{ method.year }}</span></td>
+              <td><p class="s-links"><a v-for="link in [...method.records, ...method.links]" :key="link.href" class="f-link" :data-kind="link.kind" :href="link.href" :aria-label="`${link.label}, ${method.id}`">{{ link.label }}</a></p></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+    </section>
 
-      <RelatedDestinations
-        title="Related Destinations"
-        intro="Visit related pages for benchmark details and dataset context."
-        :destinations="routeDestinations"
-      />
-
-      <!-- CTA -->
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a
-          href="https://peterponyu.github.io/liora-ui/models/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-purple-700 text-white font-medium transition-colors hover:bg-purple-800"
-        >
-          LAIOR Model Documentation
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" x2="21" y1="14" y2="3" />
-          </svg>
-        </a>
-        <a
-          href="https://peterponyu.github.io/iAODE/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-dark-300 text-dark-800 font-medium transition-colors hover:bg-dark-100 dark:border-dark-700 dark:text-dark-100 dark:hover:bg-dark-800"
-        >
-          iAODE Dataset Browser
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" x2="21" y1="14" y2="3" />
-          </svg>
-        </a>
+    <section v-if="further.length" class="s-block" data-kind="code" aria-labelledby="packages">
+      <h2 id="packages">Packages without an article</h2>
+      <div class="f-tablebox">
+        <table class="f-table is-stack s-own">
+          <thead class="s-hidden"><tr><th>Package</th><th>What it does</th><th>Site</th></tr></thead>
+          <tbody>
+            <tr v-for="entry in further" :key="entry.id">
+              <td class="is-id"><i class="f-well is-open" aria-hidden="true" /><MarkedText :text="entry.name" :query="address.q" /></td>
+              <td class="is-main"><MarkedText :text="entry.note" :query="address.q" /></td>
+              <td><p class="s-links"><a v-for="link in entry.links" :key="link.href" class="f-link" :href="link.href" :aria-label="`${link.label}, ${entry.name}`">{{ link.label }}</a></p></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+    </section>
+
+    <section v-if="groups.length" class="s-block" aria-labelledby="others">
+      <h2 id="others">What they are compared with</h2>
+      <div class="f-tablebox">
+        <table class="f-table is-stack s-others">
+          <thead>
+            <tr>
+              <th rowspan="2">Method</th><th rowspan="2">What it does</th>
+              <th v-for="site in methodSites.filter((one) => one.id !== 'atlas')" :key="site.id" :colspan="site.id === 'cards' ? 2 : 1" :rowspan="site.id === 'cards' ? 1 : 2" class="is-site">{{ site.id === 'cards' ? 'scCCVGBen' : site.short }}</th>
+            </tr>
+            <tr><th class="is-site">cards</th><th class="is-site">atlas</th></tr>
+          </thead>
+          <tbody v-for="group in groups" :key="group.name">
+            <tr class="is-group"><th :colspan="2 + methodSites.length" scope="rowgroup">{{ group.name }}</th></tr>
+            <tr v-for="method in group.methods" :id="slug(method.id)" :key="method.id">
+              <td class="is-id"><MarkedText :text="method.id" :query="address.q" /></td>
+              <td class="is-main"><MarkedText :text="method.title ? `${method.title}. ${method.note}` : method.note" :query="address.q" /></td>
+              <td v-for="site in methodSites" :key="site.id" class="is-site"><SiteWell :link="method.links.find((link) => link.site === site.id)" :name="method.id" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="f-cap">A well in the column of a site leads to the method there.</p>
+    </section>
+    <p v-if="!methods && !further.length" class="s-none">Nothing fits. Try another word, or show all.</p>
   </div>
 </template>
 
 <script setup lang="ts">
-import { getRouteDestinations } from '~/utils/publicGraph'
-import { models } from '~/utils/publicIndex'
+import { baselines, furtherPackages, methodGroups, methodSites, ownGroup, ownMethods, search, sites, slug, topics, type Link } from '~/utils/catalog'
 
-// Page metadata
-useSeoMeta({
-  title: 'Model Catalog',
-  description: 'Documentation of 23 single-cell analysis models from the LAIOR benchmark with evaluation metrics'
-})
+usePage('Methods: 13 with an article, and 54 to compare them with', 'The 13 single-cell methods with their papers, packages and code, and the 54 methods, graph encoders and cell graphs that the benchmark sites compare.')
 
-const routeDestinations = getRouteDestinations('models')
+const address = useAddress({ q: '', group: '', site: '' })
+const places = [{ id: '', name: 'All sites' }, ...['laior', 'mccvae', 'cards', 'gahib'].map((id) => ({ id, name: id === 'cards' ? 'scCCVGBen' : sites[id]!.short }))]
 
-const activeCategory = ref('all')
+const asked = computed(() => /[\p{L}\p{N}]/u.test(address.q)
+  ? new Set(search(address.q).filter((group) => group.kind === 'methods' || group.kind === 'code').flatMap((group) => group.entries.map((entry) => entry.id)))
+  : null)
+const fit = (id: string, group: string, links: Link[]) => (!asked.value || asked.value.has(id))
+  && (!address.group || address.group === group) && (!address.site || links.some((link) => link.site === address.site))
 
-const categories = [
-  { id: 'all', name: 'All Models' },
-  { id: 'predictive', name: 'Predictive' },
-  { id: 'generative', name: 'Generative' },
-  { id: 'atac-specific', name: 'scATAC' },
-  { id: 'trajectory', name: 'Trajectory' },
-  { id: 'gaussian-geometric', name: 'Geometric' },
-  { id: 'disentanglement', name: 'Disentanglement' }
-]
+const own = computed(() => topics.map((topic) => ({ ...topic, methods: topic.methods.filter((method) => fit(method.id, ownGroup, method.links)) })).filter((topic) => topic.methods.length))
+const further = computed(() => furtherPackages.filter((entry) => fit(entry.id, '', [])))
+const groups = computed(() => methodGroups.map((group) => ({ ...group, methods: group.methods.filter((method) => fit(method.id, group.name, method.links)) })).filter((group) => group.methods.length))
+const fits = computed(() => new Set([...own.value, ...groups.value].flatMap((group) => group.methods.map((method) => method.id))))
+const methods = computed(() => fits.value.size)
 
-const categoryName = (id: string) => categories.find((category) => category.id === id)?.name ?? id
-
-const filteredModels = computed(() => activeCategory.value === 'all'
-  ? models
-  : models.filter((model) => model.category === activeCategory.value))
+// a name on the map leads to its row, also when the filters have hidden that row
+async function open(id: string) {
+  if (fits.value.has(id)) return
+  address.q = address.group = address.site = ''
+  await nextTick()
+  document.getElementById(slug(id))?.scrollIntoView()
+}
 </script>

@@ -49,13 +49,17 @@ const checks = [
     routeId: 'autoselect',
     file: '.output/public/autoselect/index.html',
     canonical: 'https://peterponyu.github.io/scportal/autoselect/'
+  },
+  {
+    routeId: null,
+    file: '.output/public/about/index.html',
+    canonical: 'https://peterponyu.github.io/scportal/about/'
   }
 ]
 
 let failed = false
 const forbiddenUrls = manifest.sites
-  // Landing-only pages may be linked from an evidence/traceability card, but
-  // local-only surfaces must never leak into generated public HTML.
+  // addresses of sites that exist only on the author's computer must not reach a page
   .filter((site) => site.availability === 'local_only' && site.canonical_url !== null)
   .map((site) => site.canonical_url)
 const localWorkspacePaths = manifest.sites
@@ -70,7 +74,7 @@ const rootDocuments = [
   },
   {
     file: '.output/public/sitemap.xml',
-    required: ['<?xml', '<urlset', 'https://peterponyu.github.io/scportal/']
+    required: ['<?xml', '<urlset', ...checks.map((check) => `<loc>${check.canonical}</loc>`)]
   }
 ]
 
@@ -111,25 +115,20 @@ for (const check of checks) {
   }
 
   if (check.routeId) {
-    const routeConfig = routeMap[check.routeId]
-    if (!routeConfig || !Array.isArray(routeConfig.destinations)) {
+    const destinations = routeMap[check.routeId]
+    if (!Array.isArray(destinations) || destinations.length === 0) {
       failed = true
       console.error(`FAIL ${check.file}: missing route map entry for ${check.routeId}`)
     } else {
-      for (const destination of routeConfig.destinations) {
-        const siteId = destination.site_id
+      for (const siteId of destinations) {
         const site = getSite(siteId)
         if (site.availability !== 'public') {
           failed = true
           console.error(`FAIL ${check.file}: route destination ${siteId} is not public (${site.availability})`)
         }
-        if (!html.includes(site.name)) {
+        if (site.canonical_url === null || !html.includes(`href="${site.canonical_url}`)) {
           failed = true
-          console.error(`FAIL ${check.file}: missing destination name ${site.name}`)
-        }
-        if (site.canonical_url === null || !html.includes(site.canonical_url)) {
-          failed = true
-          console.error(`FAIL ${check.file}: missing destination URL ${site.canonical_url}`)
+          console.error(`FAIL ${check.file}: missing link to ${site.canonical_url}`)
         }
       }
     }
@@ -162,7 +161,7 @@ for (const check of checks) {
   }
 
   if (check.routeId === 'autoselect') {
-    for (const required of ['Published methods', 'synthetic']) {
+    for (const required of ['Published methods', 'made-up scores']) {
       if (!html.toLowerCase().includes(required.toLowerCase())) {
         failed = true
         console.error(`FAIL ${check.file}: missing AutoSelect scope marker ${required}`)

@@ -1,9 +1,10 @@
 <template>
   <div>
-    <AppHeader />
-    <main class="min-h-[calc(100vh-4rem-8rem)]">
+    <a class="f-skip" href="#main">Skip to the content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <AppFooter />
+    <SiteFooter />
   </div>
 </template>

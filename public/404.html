@@ -1,31 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SCPortal</title>
-  <script>
-    // GitHub Pages SPA redirect
-    // This script redirects 404 errors to the main index.html
-    // while preserving the path for client-side routing
-    const segment = 1; // Number of path segments to keep (for /scportal/ base)
-    const path = window.location.pathname;
-    const search = window.location.search;
-    const hash = window.location.hash;
-    
-    // Redirect to root with path encoded in query string
-    const redirectPath = path.split('/').slice(segment + 1).join('/');
-    if (redirectPath) {
-      window.location.replace(
-        window.location.origin + '/scportal/' +
-        '?__spa_redirect=' + encodeURIComponent('/' + redirectPath + search + hash)
-      );
-    } else {
-      window.location.replace(window.location.origin + '/scportal/');
-    }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found, SCPortal</title>
+<meta name="description" content="There is no page at this address. Search the studies, metrics and methods instead.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1116" media="(prefers-color-scheme: dark)">
+<script src="/scportal/theme.js"></script>
+<link rel="icon" type="image/svg+xml" href="/scportal/favicon.svg">
+<link rel="stylesheet" href="/scportal/family.css">
+<style>form{display:flex;flex-wrap:wrap;gap:12px;max-width:44rem}.f-search input{min-height:56px}.f-btn{min-height:56px}main{padding-bottom:64px}</style>
 </head>
-<body>
-  <p>Redirecting...</p>
+<body class="f-page">
+<a class="f-skip" href="#main">Skip to the content</a>
+<header class="f-head"><div class="f-wrap">
+  <a class="f-brand" href="/scportal/"><img src="/scportal/favicon.svg" alt="" width="30" height="30">SCPortal</a>
+  <nav class="f-nav" aria-label="Site"><a href="/scportal/datasets/" data-kind="data">Data sets</a><a href="/scportal/explorer/" data-kind="simulated">Simulated</a><a href="/scportal/benchmarks/" data-kind="metrics">Metrics</a><a href="/scportal/models/" data-kind="methods">Methods</a><a href="/scportal/autoselect/" data-kind="choice">Choose a method</a><a href="/scportal/about/">About</a></nav>
+  <button class="f-theme" type="button" data-theme-toggle aria-label="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</div></header>
+<main id="main"><div class="f-wrap">
+  <div class="f-head-block"><h1>There is no page at this address</h1>
+  <p class="f-lead">It may be mistyped or out of date. Everything on this site can be found with one search.</p></div>
+  <form action="/scportal/" role="search">
+    <div class="f-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" name="q" autocomplete="off" placeholder="Tissue, GEO number, method …" aria-label="Search studies, metrics and methods"></div>
+    <button class="f-btn" type="submit">Search</button>
+  </form>
+</div></main>
+<footer class="f-foot"><div class="f-wrap"><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://github.com/PeterPonyu/scportal">Code on GitHub</a><a href="https://github.com/PeterPonyu/scportal/blob/main/LICENSE">MIT licence</a><a href="/scportal/earlier/">Earlier version of this site</a></div></footer>
+<script src="/assets/chain/chain.js" defer></script>
 </body>
 </html>

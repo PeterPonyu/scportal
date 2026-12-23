@@ -1,254 +1,94 @@
 <template>
-  <div class="min-h-screen">
-    <!-- Header -->
-    <div class="relative overflow-hidden border-b border-dark-800 bg-dark-900 py-12 sm:py-16">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/70 to-transparent" />
-      <div class="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-emerald-600/10 blur-3xl" />
-      <div class="container relative mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-2 text-dark-300 text-sm mb-4">
-          <NuxtLink to="/" class="hover:text-white transition-colors">Home</NuxtLink>
-          <span class="text-dark-400">/</span>
-          <span class="text-white">Benchmarks</span>
-        </div>
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
-          Evaluation Metrics
-        </h1>
-        <p class="text-dark-300 max-w-2xl text-lg">
-          The {{ totals.metrics }} metrics of the benchmark sites, and the {{ models.length }} models that LAIOR compares on 66 datasets.
-        </p>
-      </div>
+  <div class="f-wrap" data-kind="metrics">
+    <div class="f-head-block s-head">
+      <h1>{{ metrics.length }} metrics, and what they measure</h1>
+      <p class="f-lead">Is a high value good or bad? Pull the made-up cells apart or give some of them another label, and see how five common cluster scores react. The list below explains every metric that the benchmark sites use.</p>
     </div>
 
-    <!-- Content -->
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <!-- Stats Overview -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-        <div v-for="stat in stats" :key="stat.label" class="p-6 rounded-2xl border border-dark-200 dark:border-dark-800 bg-white dark:bg-dark-900 text-center">
-          <div class="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-            {{ stat.value }}
-          </div>
-          <div class="text-sm text-dark-600 dark:text-dark-400 mt-1">{{ stat.label }}</div>
+    <figure class="f-stage">
+      <ClusterDemo />
+      <figcaption>Drawing, not data: 150 made-up cells. Color is the cluster that k-means finds, shape is the given label. ASW, DAV and CAL look only at the clusters. NMI and ARI compare clusters and labels, so they fall as soon as the labels disagree. A longer bar is better; DAV itself is better when it is low.</figcaption>
+    </figure>
+
+    <section class="s-block" aria-labelledby="all">
+      <h2 id="all">All metrics</h2>
+      <div class="f-filter">
+        <div class="f-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+          <input v-model="address.q" type="search" autocomplete="off" spellcheck="false" placeholder="Name or idea, such as neighbors" aria-label="Search the metrics">
         </div>
+        <select v-model="address.site" class="f-select" aria-label="Site">
+          <option value="">On any site</option>
+          <option v-for="site in metricSites" :key="site.id" :value="site.id">On {{ site.short }}</option>
+        </select>
+        <p class="s-count" role="status"><span><b class="f-num">{{ shown }}</b> of {{ metrics.length }}</span> <button v-if="address.q || address.site" type="button" class="f-link" @click="address.q = address.site = ''">Show all</button></p>
       </div>
-
-      <!-- External Link Notice -->
-      <a
-        href="https://peterponyu.github.io/liora-ui"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group mb-8 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 block cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-600"
-      >
-        <div class="flex items-start gap-3">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-700 dark:text-emerald-400 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 16v-4" />
-            <path d="M12 8h.01" />
-          </svg>
-          <div>
-            <h3 class="font-medium text-emerald-900 dark:text-emerald-100">Full LAIOR Dashboard</h3>
-            <p class="text-sm text-emerald-700 dark:text-emerald-300 mt-1">
-              For interactive charts, detailed comparisons, and full filtering capabilities,
-              visit the LAIOR Dashboard. Note: this portal documents the evaluation metrics used;
-              full benchmark results are available on the LAIOR Dashboard.
-            </p>
-            <span class="inline-flex items-center gap-2 mt-3 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-              Open Full Dashboard
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" x2="21" y1="14" y2="3" />
-              </svg>
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Metrics and the sites that use them -->
-      <div id="metrics" class="mb-12">
-        <h2 class="mb-2 text-2xl font-bold text-dark-900 dark:text-white">Evaluation Metrics</h2>
-        <p class="mb-6 text-dark-600 dark:text-dark-400">
-          The benchmark sites use the same metrics. Each dot opens the page of that site.
-        </p>
-        <div class="overflow-x-auto rounded-2xl border border-dark-200 bg-white dark:border-dark-800 dark:bg-dark-900">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="text-dark-600 dark:text-dark-400">
-                <th scope="col" class="px-6 py-3 text-left font-medium">Metric</th>
-                <th v-for="site in metricSites" :key="site.site" scope="col" class="whitespace-nowrap px-3 py-3 text-center font-medium">{{ site.label }}</th>
-              </tr>
-            </thead>
-            <tbody v-for="family in metricFamilies" :key="family.name">
-              <tr class="border-t border-dark-200 bg-dark-50 dark:border-dark-800 dark:bg-dark-950">
-                <th scope="colgroup" :colspan="metricSites.length + 1" class="px-6 py-2 text-left font-semibold text-dark-900 dark:text-white">{{ family.name }}</th>
-              </tr>
-              <tr v-for="metric in family.metrics" :key="metric.id" class="border-t border-dark-100 dark:border-dark-800">
-                <th scope="row" class="whitespace-nowrap px-6 py-1.5 text-left font-normal text-dark-700 dark:text-dark-200">{{ metric.name }}</th>
-                <td v-for="site in metricSites" :key="site.site" class="px-3 py-1.5 text-center">
-                  <a
-                    v-if="hrefOf(metric, site.site)"
-                    :href="hrefOf(metric, site.site)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    :aria-label="`${metric.name} on ${site.label}`"
-                    :title="`${metric.name} on ${site.label}`"
-                    class="inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-emerald-100 dark:hover:bg-emerald-950"
-                  ><span class="h-2.5 w-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400" /></a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <div v-if="shown" class="f-tablebox">
+        <table class="f-table is-stack s-metrics">
+          <thead>
+            <tr>
+              <th rowspan="2">Metric</th><th rowspan="2">What it measures</th><th rowspan="2">Better</th><th rowspan="2">Range</th>
+              <th v-for="site in metricSites.filter((one) => one.id !== 'atlas')" :key="site.id" :colspan="site.id === 'cards' ? 2 : 1" :rowspan="site.id === 'cards' ? 1 : 2" class="is-site">{{ site.id === 'cards' ? 'scCCVGBen' : site.short }}</th>
+            </tr>
+            <tr><th class="is-site">cards</th><th class="is-site">atlas</th></tr>
+          </thead>
+          <tbody v-for="family in families" :key="family.name">
+            <tr class="is-group"><th :colspan="4 + metricSites.length" scope="rowgroup">{{ family.name }}</th></tr>
+            <tr v-for="metric in family.metrics" :id="metric.id" :key="metric.id">
+              <td class="is-id"><MarkedText :text="metric.name" :query="address.q" /></td>
+              <td class="is-main"><MarkedText :text="metric.measures" :query="address.q" /><template v-if="metric.note"><br><MarkedText class="s-facts" :text="metric.note" :query="address.q" /></template></td>
+              <td class="is-better"><BetterSign :better="metric.better" /></td>
+              <td class="is-range f-num">{{ metric.range }}</td>
+              <td v-for="site in metricSites" :key="site.id" class="is-site"><SiteWell :link="metric.links.find((link) => link.site === site.id)" :name="metric.name" /></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+      <p v-else class="s-none">No metric fits.</p>
+      <p class="f-cap s-wide">A well in the column of a site leads to the place where the site explains or shows the metric.</p>
+    </section>
 
-      <!-- Model Categories Overview -->
-      <div class="mb-12">
-        <h2 class="text-2xl font-bold text-dark-900 dark:text-white mb-6">Model Categories</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div
-            v-for="category in modelCategories"
-            :key="category.name"
-            class="p-6 rounded-2xl border border-dark-200 dark:border-dark-800 bg-white dark:bg-dark-900"
-          >
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="font-semibold text-dark-900 dark:text-white">{{ category.name }}</h3>
-              <span class="text-sm text-dark-500 dark:text-dark-400">{{ category.count }} {{ category.count === 1 ? 'model' : 'models' }}</span>
-            </div>
-            <p class="text-sm text-dark-600 dark:text-dark-400 mb-4">{{ category.description }}</p>
-            <div class="flex flex-wrap gap-2">
-              <a
-                v-for="model in category.models"
-                :key="model.slug"
-                :href="model.href"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex px-2 py-1 text-xs font-medium rounded-md bg-dark-100 dark:bg-dark-800 text-dark-700 dark:text-dark-300 transition-colors hover:bg-emerald-100 hover:text-emerald-800 dark:hover:bg-emerald-950 dark:hover:text-emerald-300"
-              >
-                {{ model.name }}
-              </a>
-            </div>
-          </div>
-        </div>
+    <section class="s-block" aria-labelledby="sites">
+      <h2 id="sites">The benchmark sites</h2>
+      <div class="f-tablebox">
+        <table class="f-table is-stack s-bench">
+          <thead><tr><th>Site</th><th>Article</th><th class="is-num">RNA studies</th><th class="is-num">ATAC studies</th><th class="is-num">Metrics</th><th class="is-num">Methods</th></tr></thead>
+          <tbody>
+            <tr v-for="row in benches" :key="row.site.id">
+              <td class="is-id"><a :href="row.site.href">{{ row.site.name }}</a></td>
+              <td class="is-main">{{ row.paper.title }} <a data-kind="code" :href="row.paper.records[0]!.href" :aria-label="`Paper, ${row.paper.id}`">Paper</a></td>
+              <td v-for="count in row.counts" :key="count.name" class="is-num"><NuxtLink v-if="count.n" :data-kind="count.kind" :to="count.to">{{ count.n }}</NuxtLink><template v-else>0</template><span class="s-word">&nbsp;{{ count.name }}</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-
-      <!-- Data Sources -->
-      <div class="mb-12">
-        <h2 class="text-2xl font-bold text-dark-900 dark:text-white mb-6">Benchmark Repositories</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-2xl border border-dark-200 dark:border-dark-800 bg-white dark:bg-dark-900">
-            <h3 class="font-semibold text-dark-900 dark:text-white mb-2">LAIOR</h3>
-            <p class="text-sm text-dark-600 dark:text-dark-400 mb-4">
-              Benchmark dataset repository with 24 evaluation metrics across 66 datasets (48 scRNA-seq, 18 scATAC-seq) and 23 models.
-            </p>
-            <a
-              href="https://peterponyu.github.io/liora-ui/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-700"
-            >
-              View LAIOR Dashboard
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" x2="21" y1="14" y2="3" />
-              </svg>
-            </a>
-          </div>
-          <div class="p-6 rounded-2xl border border-dark-200 dark:border-dark-800 bg-white dark:bg-dark-900">
-            <h3 class="font-semibold text-dark-900 dark:text-white mb-2">iAODE</h3>
-            <p class="text-sm text-dark-600 dark:text-dark-400 mb-4">
-              Benchmark dataset repository with 617 datasets from 113 studies (434 scATAC-seq, 183 scRNA-seq).
-            </p>
-            <a
-              href="https://peterponyu.github.io/iAODE/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sm font-medium text-primary-700 dark:text-primary-400 hover:text-primary-700"
-            >
-              View iAODE Browser
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" x2="21" y1="14" y2="3" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <RelatedDestinations
-        title="Related Destinations"
-        intro="Move from metric documentation into the public benchmark and dataset destinations that supply the surrounding context."
-        :destinations="routeDestinations"
-      />
-
-      <!-- CTA -->
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a
-          href="https://peterponyu.github.io/liora-ui/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-emerald-700 text-white font-medium transition-colors hover:bg-emerald-800"
-        >
-          LAIOR Dashboard
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" x2="21" y1="14" y2="3" />
-          </svg>
-        </a>
-        <a
-          href="https://peterponyu.github.io/iAODE/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-dark-300 text-dark-800 font-medium transition-colors hover:bg-dark-100 dark:border-dark-700 dark:text-dark-100 dark:hover:bg-dark-800"
-        >
-          iAODE Browser
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" x2="21" y1="14" y2="3" />
-          </svg>
-        </a>
-      </div>
-    </div>
+      <p class="f-cap">Counted in the shared index of these sites. A study is one GEO number; a site can list several samples of it.</p>
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { getRouteDestinations } from '~/utils/publicGraph'
-import { metricFamilies, models, totals, type MetricRow } from '~/utils/publicIndex'
+import { baselines, metricFamilies, metrics, metricSites, ownMethods, search, sites, studies } from '~/utils/catalog'
 
-// Page metadata
-useSeoMeta({
-  title: 'Evaluation Metrics',
-  description: 'Evaluation metrics for benchmarking single-cell analysis models'
-})
+usePage('Metrics: what 26 single-cell scores measure', '26 metrics for clusters, 2-D views, latent spaces and run time: what each one measures, which direction is better, and which benchmark site defines it.')
 
-const routeDestinations = getRouteDestinations('benchmarks')
-const siteOrder = ['iaode', 'laior', 'mccvae', 'cards', 'atlas', 'gahib']
+const address = useAddress({ q: '', site: '' })
+const asked = computed(() => /[\p{L}\p{N}]/u.test(address.q) ? new Set(search(address.q).find((group) => group.kind === 'metrics')?.entries.map((entry) => entry.id)) : null)
+const families = computed(() => metricFamilies.map((family) => ({
+  ...family, metrics: family.metrics.filter((metric) => (!asked.value || asked.value.has(metric.id)) && (!address.site || metric.links.some((link) => link.site === address.site)))
+})).filter((family) => family.metrics.length))
+const shown = computed(() => families.value.reduce((sum, family) => sum + family.metrics.length, 0))
 
-const metricSites = [...new Map(metricFamilies.flatMap((family) => family.metrics.flatMap((metric) => metric.links))
-  .map((link) => [link.site, { site: link.site, label: link.label }])).values()]
-  .sort((x, y) => siteOrder.indexOf(x.site) - siteOrder.indexOf(y.site))
-
-const stats = [
-  { value: totals.metrics, label: 'Metrics' },
-  { value: metricSites.length, label: 'Sites that use them' },
-  { value: models.length, label: 'LAIOR models' },
-  { value: 66, label: 'LAIOR datasets' }
-]
-
-const hrefOf = (metric: MetricRow, site: string) => metric.links.find((link) => link.site === site)?.href
-
-const modelCategories = [
-  { id: 'predictive', name: 'Predictive Models', description: 'Encoders trained without reconstruction' },
-  { id: 'generative', name: 'Generative Models', description: 'Encoders and decoders that reconstruct expression' },
-  { id: 'atac-specific', name: 'scATAC-Specific', description: 'Models of chromatin accessibility' },
-  { id: 'trajectory', name: 'Trajectory', description: 'Models that order cells along development' },
-  { id: 'gaussian-geometric', name: 'Geometric', description: 'Gaussian mixtures in flat and hyperbolic space' },
-  { id: 'disentanglement', name: 'Disentanglement', description: 'Regularized VAEs with separate factors' }
-].map((category) => {
-  const own = models.filter((model) => model.category === category.id)
-  return { ...category, count: own.length, models: own }
+const benches = [['laior', 'LAIOR'], ['mccvae', 'MCCVAE'], ['cards', 'scCCVGBen'], ['atlas', 'scCCVGBen'], ['gahib', 'GAHIB'], ['iaode', 'iAODE']].map(([site, paper]) => {
+  const on = <T extends { links: { site?: string }[] }>(list: T[]) => list.filter((entry) => entry.links.some((link) => link.site === site))
+  return {
+    site: sites[site!]!, paper: ownMethods.find((method) => method.id === paper)!,
+    counts: [
+      { name: 'RNA studies', kind: 'data', to: `/datasets/?assay=RNA&site=${site}`, n: on(studies).filter((study) => study.assay === 'RNA').length },
+      { name: 'ATAC studies', kind: 'simulated', to: `/datasets/?assay=ATAC&site=${site}`, n: on(studies).filter((study) => study.assay === 'ATAC').length },
+      { name: 'metrics', kind: 'metrics', to: `/benchmarks/?site=${site}`, n: on(metrics).length },
+      { name: 'methods', kind: 'methods', to: `/models/?site=${site}`, n: on(baselines).length + on(ownMethods).length }
+    ]
+  }
 })
 </script>

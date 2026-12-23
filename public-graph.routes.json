@@ -1,132 +1,34 @@
 {
-  "datasets": {
-    "destinations": [
-      {
-        "site_id": "iaode_pages",
-        "summary": "Browse iAODE datasets, explorer pages, and project details.",
-        "cta_label": "Open iAODE Pages"
-      },
-      {
-        "site_id": "liora_benchmarks",
-        "summary": "Browse LAIOR benchmark datasets and evaluation results.",
-        "cta_label": "Open LAIOR Benchmarks"
-      },
-      {
-        "site_id": "mccvae",
-        "summary": "Read the study list of the MCCVAE benchmark, for scRNA-seq and scATAC-seq.",
-        "cta_label": "Open MCCVAE"
-      },
-      {
-        "site_id": "scccvgben",
-        "summary": "See the scCCVGBen benchmark set, dataset coverage, and metadata.",
-        "cta_label": "Open scCCVGBen"
-      },
-      {
-        "site_id": "gahib_site",
-        "summary": "Read the GAHIB method overview and see supporting figures.",
-        "cta_label": "Open GAHIB Companion Site"
-      }
-    ]
-  },
-  "benchmarks": {
-    "destinations": [
-      {
-        "site_id": "liora_benchmarks",
-        "summary": "Compare models, rankings, and benchmark results in LAIOR.",
-        "cta_label": "Open LAIOR Benchmarks"
-      },
-      {
-        "site_id": "mccvae",
-        "summary": "Read how the 13 metrics of the MCCVAE benchmark are defined.",
-        "cta_label": "Open MCCVAE"
-      },
-      {
-        "site_id": "scccvgben",
-        "summary": "Review scCCVGBen model comparisons, metric coverage, and benchmark figures.",
-        "cta_label": "Open scCCVGBen"
-      },
-      {
-        "site_id": "scccvgben_atlas",
-        "summary": "Read the scCCVGBen atlas definitions and reference material.",
-        "cta_label": "Open scCCVGBen Atlas"
-      },
-      {
-        "site_id": "gahib_site",
-        "summary": "Read how GAHIB works and compare it with other benchmark methods.",
-        "cta_label": "Open GAHIB Companion Site"
-      },
-      {
-        "site_id": "iaode_pages",
-        "summary": "See how the six latent-space metrics react to simulated trajectories.",
-        "cta_label": "Open iAODE Pages"
-      }
-    ]
-  },
-  "models": {
-    "destinations": [
-      {
-        "site_id": "liora_benchmarks",
-        "summary": "View model pages, benchmark results, and evaluation details.",
-        "cta_label": "Open LAIOR Benchmarks"
-      },
-      {
-        "site_id": "mccvae",
-        "summary": "See the 29 baseline models of the MCCVAE benchmark by family.",
-        "cta_label": "Open MCCVAE"
-      },
-      {
-        "site_id": "scccvgben",
-        "summary": "Compare scCCVGBen models, metric definitions, and online figures.",
-        "cta_label": "Open scCCVGBen"
-      },
-      {
-        "site_id": "scccvgben_atlas",
-        "summary": "Reference the atlas methods and metric definitions.",
-        "cta_label": "Open scCCVGBen Atlas"
-      },
-      {
-        "site_id": "gahib_site",
-        "summary": "Read the GAHIB method overview for model interpretation.",
-        "cta_label": "Open GAHIB Companion Site"
-      },
-      {
-        "site_id": "iaode_pages",
-        "summary": "Open iAODE datasets and project details related to this evaluation.",
-        "cta_label": "Open iAODE Pages"
-      }
-    ]
-  },
-  "explorer": {
-    "destinations": [
-      {
-        "site_id": "iaode_pages",
-        "summary": "Open the simulated trajectories, the dataset browser and the statistics pages.",
-        "cta_label": "Open iAODE Pages"
-      },
-      {
-        "site_id": "liora_benchmarks",
-        "summary": "Check model and metric results after exploring continuity patterns.",
-        "cta_label": "Open LAIOR Benchmarks"
-      },
-      {
-        "site_id": "scccvgben_atlas",
-        "summary": "Consult the scCCVGBen atlas for benchmark definitions.",
-        "cta_label": "Open scCCVGBen Atlas"
-      }
-    ]
-  },
-  "autoselect": {
-    "destinations": [
-      {
-        "site_id": "scccvgben_atlas",
-        "summary": "Read the benchmark atlas that anchors the traceability layer.",
-        "cta_label": "Open scCCVGBen Atlas"
-      },
-      {
-        "site_id": "scccvgben",
-        "summary": "Open the companion benchmark application and resource cards.",
-        "cta_label": "Open scCCVGBen"
-      }
-    ]
-  }
+  "datasets": [
+    "iaode_pages",
+    "liora_benchmarks",
+    "mccvae",
+    "scccvgben",
+    "gahib_site"
+  ],
+  "benchmarks": [
+    "liora_benchmarks",
+    "mccvae",
+    "scccvgben",
+    "scccvgben_atlas",
+    "gahib_site",
+    "iaode_pages"
+  ],
+  "models": [
+    "liora_benchmarks",
+    "mccvae",
+    "scccvgben",
+    "scccvgben_atlas",
+    "gahib_site",
+    "iaode_pages"
+  ],
+  "explorer": [
+    "iaode_pages",
+    "liora_benchmarks",
+    "scccvgben_atlas"
+  ],
+  "autoselect": [
+    "scccvgben_atlas",
+    "scccvgben"
+  ]
 }

@@ -1,132 +1,51 @@
-<div align="center">
-  <a href="https://peterponyu.github.io/">
-    <img src="https://peterponyu.github.io/assets/badges/scportal.svg" width="64" alt="ZF Lab · scportal">
-  </a>
-</div>
-
 # SCPortal
 
-A web portal that links public single-cell analysis resources from the iAODE and LAIOR projects.
+One search over several public single-cell sites: which study, metric or method is shown where, and where its paper and code are.
 
-## Overview
-
-SCPortal provides a unified interface to access:
-
-- **iAODE Dataset Browser** ([https://peterponyu.github.io/iAODE/](https://peterponyu.github.io/iAODE/)) - Curated single-cell ATAC-seq and RNA-seq datasets in standardized 10X h5 format
-- **LAIOR Benchmarking Dashboard** ([https://peterponyu.github.io/liora-ui/](https://peterponyu.github.io/liora-ui/)) - Benchmarking results for single-cell VAE models
-- **AutoSelect** (static route `/scportal/autoselect/`; GitHub Pages deployment is CI-managed) - Suggests a method for a described task from a synthetic catalogue, and lists 13 published methods with paper and code
-
-The ranking uses synthetic data and makes no biological claim.
-
-## External Resources
-
-### iAODE
-
-The iAODE project hosts:
-- public scATAC-seq and scRNA-seq dataset resources
-- a continuity explorer for trajectory visualization
-
-Source: [https://github.com/PeterPonyu/iAODE](https://github.com/PeterPonyu/iAODE)
-
-### LAIOR
-
-The LAIOR benchmarking platform provides:
-- comparative evaluation views for multiple single-cell VAE model families
-- benchmark datasets covering scRNA-seq and scATAC-seq studies
-- standardized evaluation summaries
-
-Model categories include:
-- Predictive models (encoder-only)
-- Generative VAE models
-- Trajectory inference models
-- scATAC-specific models
-- Gaussian geometric models
-- Disentanglement models
-
-Source: [https://github.com/PeterPonyu/liora-ui](https://github.com/PeterPonyu/liora-ui)
+**https://peterponyu.github.io/scportal/**
 
 ## Pages
 
-| Page | Description | External Link |
-|------|-------------|---------------|
-| Datasets | Browse scATAC-seq and scRNA-seq datasets | [iAODE Datasets](https://peterponyu.github.io/scportal/datasets/) |
-| Explorer | Trajectory continuity visualization | [iAODE Explorer](https://peterponyu.github.io/scportal/explorer/) |
-| Benchmarks | Model evaluation results | [LAIOR Dashboard](https://peterponyu.github.io/liora-ui/) |
-| Models | Model catalog with documentation | [LAIOR Models](https://peterponyu.github.io/liora-ui/models/) |
+| Page | What it does |
+|------|--------------|
+| [Start](https://peterponyu.github.io/scportal/) | Search over all records, with one mark for each of them |
+| [Data sets](https://peterponyu.github.io/scportal/datasets/) | Table of the public studies, by tissue, organism, assay and site |
+| [Simulated](https://peterponyu.github.io/scportal/explorer/) | 320 simulated runs, 16 shapes at 20 levels of continuity, with six metrics of the latent space |
+| [Metrics](https://peterponyu.github.io/scportal/benchmarks/) | What each metric measures, which direction is better, and which site defines it |
+| [Methods](https://peterponyu.github.io/scportal/models/) | The methods by kind, 13 of them with their own article and package |
+| [Choose a method](https://peterponyu.github.io/scportal/autoselect/) | Demonstration with made-up scores: how the weights change an order; below it the published methods |
+| [About](https://peterponyu.github.io/scportal/about/) | Sources, author, licence |
+
+## Data
+
+| File | Content |
+|------|---------|
+| `data/public-index.json` | Studies, metrics, methods and the sites that show them. The same records are at [/assets/chain/chain.json](https://peterponyu.github.io/assets/chain/chain.json) |
+| `data/study-tissues.json` | Tissue and a short description of the sample for each study, written by hand from the GEO records |
+| `data/metric-notes.json`, `data/method-notes.json`, `data/further-packages.json` | One sentence of explanation for each entry |
+| `data/published-methods.json` | The 13 methods with article, journal, year and code |
+| `data/simulated-runs.json`, `public/simulated-runs.bin` | Metric values and cells of the simulated runs, made from the files of the [iAODE explorer](https://peterponyu.github.io/iAODE/explorer/) by `scripts/build_simulated_runs.mjs` |
+| `data/router/` | Invented methods, data sets and scores of the demonstration |
+| `public-graph.manifest.json` | Addresses of the sites. The home page keeps a copy, so change it only when an address changes |
+
+`app/core/` and `validation/` hold a ranking engine and its tests on the invented data. The demonstration uses its rules for which method suits which question.
 
 ## Development
 
-### Requirements
-
-- Node.js 20+
-- npm
-
-### Setup
+Node 22 (22.22.2 or newer) is needed.
 
 ```bash
-git clone https://github.com/PeterPonyu/scportal.git
-cd scportal
-npm install
-npm run dev
+npm ci
+npm run dev       # http://localhost:3000/scportal/
+npm run check     # lint, tests, types, build, checks of the built pages
 ```
 
-The development server runs at `http://localhost:3000`.
+`npm run generate` writes the static site to `.output/public`. A push to `main` runs `npm run check` on GitHub and publishes the result.
 
-### Build
+The look comes from `public/family.css`, `public/theme.js` and `public/fonts/`, which all sites share; styles that only this site needs are in `app/assets/scportal.css`.
 
-```bash
-# Production build
-npm run build
+## Licence and contact
 
-# Static site generation
-npm run generate
+The code is under the [MIT licence](LICENSE), the fonts are under the [SIL Open Font License](public/fonts/OFL.txt). The studies and articles belong to their authors; please cite them.
 
-# Preview build
-npm run preview
-```
-
-`npm run generate` first validates the method registry and then builds the pages.
-
-## Deployment
-
-This project uses GitHub Actions for automatic deployment to GitHub Pages. The workflow is triggered on push to the `main` branch.
-
-Configuration: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
-
-## Project Structure
-
-```
-scportal/
-├── app/                 # Nuxt application and router/compiler modules
-├── data/                # Method registry and list of published methods
-├── scripts/             # Asset builds and page checks
-├── tests/               # Router, config, site, and UI contracts
-├── public/
-│   └── favicon.svg
-├── nuxt.config.ts
-├── tailwind.config.ts
-└── package.json
-```
-
-## Technology
-
-- Nuxt 4
-- Vue 3
-- Tailwind CSS
-- TypeScript
-
-## Related Repositories
-
-- [iAODE](https://github.com/PeterPonyu/iAODE) - Interpretable Accessibility ODE for single-cell analysis
-- [Liora](https://github.com/PeterPonyu/Liora) - LAIOR VAE implementation
-- [liora-ui](https://github.com/PeterPonyu/liora-ui) - LAIOR benchmarking dashboard
-
-## License
-
-MIT License. See [LICENSE](LICENSE) for details.
-
-## Author
-
-Zeyu Fu  
-Email: fuzeyu99@126.com  
-GitHub: [PeterPonyu](https://github.com/PeterPonyu)
+Zeyu Fu, fuzeyu99@126.com, https://peterponyu.github.io/

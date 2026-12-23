@@ -2,6 +2,9 @@
   {
     "id": "iVAE",
     "topic": "Representation of cell states",
+    "title": "iVAE: An Interpretable Representation Learning Framework Enhancing Clustering Performance for Single-Cell Data",
+    "journal": "BMC Biology",
+    "year": 2025,
     "paper_url": "https://doi.org/10.1186/s12915-025-02315-7",
     "source_repo": "https://github.com/PeterPonyu/iVAE",
     "site_ids": []
@@ -9,6 +12,9 @@
   {
     "id": "CCVGAE",
     "topic": "Representation of cell states",
+    "title": "CCVGAE: A centroid-coupled variational graph attention autoencoder for stable and interpretable single-cell representation learning",
+    "journal": "Array",
+    "year": 2026,
     "paper_url": "https://doi.org/10.1016/j.array.2026.100808",
     "source_repo": "https://github.com/PeterPonyu/CCVGAE",
     "site_ids": []
@@ -16,6 +22,9 @@
   {
     "id": "LiVAE",
     "topic": "Geometry of the latent space",
+    "title": "Lorentz-Regularized Interpretable VAE for Multi-Scale Single-Cell Transcriptomic and Epigenomic Embeddings",
+    "journal": "Frontiers in Genetics",
+    "year": 2026,
     "paper_url": "https://doi.org/10.3389/fgene.2025.1713727",
     "source_repo": "https://github.com/PeterPonyu/LiVAE",
     "site_ids": []
@@ -23,6 +32,9 @@
   {
     "id": "GAHIB",
     "topic": "Geometry of the latent space",
+    "title": "GAHIB: Graph Attention VAE with a Hyperbolic Information Bottleneck for Biologically Structured Single-Cell Representations",
+    "journal": "Frontiers in Genetics",
+    "year": 2026,
     "paper_url": "https://doi.org/10.3389/fgene.2026.1863100",
     "source_repo": "https://github.com/PeterPonyu/GAHIB",
     "site_ids": [
@@ -32,6 +44,9 @@
   {
     "id": "MCCVAE",
     "topic": "Geometry of the latent space",
+    "title": "Islands and bridges: Momentum contrastive coupling unifies discrete and continuous structure in single-cell omics",
+    "journal": "Biomedical Signal Processing and Control",
+    "year": 2026,
     "paper_url": "https://doi.org/10.1016/j.bspc.2026.110376",
     "source_repo": "https://github.com/PeterPonyu/MCCVAE",
     "site_ids": [
@@ -41,6 +56,9 @@
   {
     "id": "GNODEVAE",
     "topic": "Cell-state dynamics",
+    "title": "GNODEVAE: A Graph-Based ODE-VAE Enhances Clustering for Single-Cell Data",
+    "journal": "BMC Genomics",
+    "year": 2025,
     "paper_url": "https://doi.org/10.1186/s12864-025-11946-7",
     "source_repo": "https://github.com/PeterPonyu/GNODEVAE",
     "site_ids": []
@@ -48,6 +66,9 @@
   {
     "id": "CODE",
     "topic": "Cell-state dynamics",
+    "title": "Correlated Latent Space Learning for Structural Differentiation Modeling in Single Cell RNA Data",
+    "journal": "Computers in Biology and Medicine",
+    "year": 2025,
     "paper_url": "https://doi.org/10.1016/j.compbiomed.2025.111115",
     "source_repo": "https://github.com/PeterPonyu/CODE",
     "site_ids": []
@@ -55,6 +76,9 @@
   {
     "id": "iAODE",
     "topic": "Cell-state dynamics",
+    "title": "iAODE for Benchmarking and Continuum Modeling of Single-Cell Chromatin Accessibility",
+    "journal": "Communications Biology",
+    "year": 2026,
     "paper_url": "https://doi.org/10.1038/s42003-026-09768-8",
     "source_repo": "https://github.com/PeterPonyu/iAODE",
     "site_ids": [
@@ -64,6 +88,9 @@
   {
     "id": "LAIOR",
     "topic": "Cell-state dynamics",
+    "title": "LAIOR: A Hyperbolic Neural ODE Variational Framework for Interpretable Single-Cell Manifold Learning and Trajectory Inference",
+    "journal": "Frontiers in Genetics",
+    "year": 2026,
     "paper_url": "https://doi.org/10.3389/fgene.2026.1838613",
     "source_repo": "https://github.com/PeterPonyu/Liora",
     "site_ids": [
@@ -73,6 +100,9 @@
   {
     "id": "scRL",
     "topic": "Lineage decisions",
+    "title": "scRL: Utilizing Reinforcement Learning to Evaluate Fate Decisions in Single-Cell Data",
+    "journal": "Biology",
+    "year": 2025,
     "paper_url": "https://doi.org/10.3390/biology14060679",
     "source_repo": "https://github.com/PeterPonyu/scRL",
     "site_ids": []
@@ -80,6 +110,9 @@
   {
     "id": "scFocus",
     "topic": "Lineage decisions",
+    "title": "scFocus: Detecting Branching Probabilities in Single-cell Data with SAC",
+    "journal": "Computational and Structural Biotechnology Journal",
+    "year": 2025,
     "paper_url": "https://doi.org/10.1016/j.csbj.2025.04.036",
     "source_repo": "https://github.com/PeterPonyu/scfocus",
     "site_ids": []
@@ -87,6 +120,9 @@
   {
     "id": "CLOP-DiT",
     "topic": "Generation and evaluation",
+    "title": "CLOP-DiT: Structured-metadata-conditioned single-cell latent generation via contrastive language-omics pretraining and Diffusion Transformers",
+    "journal": "Array",
+    "year": 2026,
     "paper_url": "https://doi.org/10.1016/j.array.2026.100934",
     "source_repo": "https://github.com/PeterPonyu/CLOP-DiT",
     "site_ids": []
@@ -94,6 +130,9 @@
   {
     "id": "scCCVGBen",
     "topic": "Generation and evaluation",
+    "title": "scCCVGBen for Benchmarking of Single-Cell Representation Learning Anchored on a Centroid-Coupled Variational Graph Attention Autoencoder across scRNA-seq and scATAC-seq",
+    "journal": "Frontiers in Genetics",
+    "year": 2026,
     "paper_url": "https://doi.org/10.3389/fgene.2026.1822168",
     "source_repo": "https://github.com/PeterPonyu/scCCVGBen",
     "site_ids": [

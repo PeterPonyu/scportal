@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
-import { scportalAutoselectUrl, scportalLink } from '../../app/utils/publicGraph.ts'
 
 const manifest = JSON.parse(readFileSync(new URL('../../public-graph.manifest.json', import.meta.url), 'utf8'))
 
@@ -40,13 +39,5 @@ describe('canonical public graph', () => {
 
   it('has no resource that visitors cannot open', () => {
     assert.deepEqual(manifest.resources, [])
-  })
-})
-
-describe('moved publicGraph helper', () => {
-  it('still resolves the SCPortal hub', () => {
-    assert.equal(scportalLink.id, 'scportal')
-    assert.equal(scportalLink.canonical_url, 'https://peterponyu.github.io/scportal/')
-    assert.equal(scportalAutoselectUrl, 'https://peterponyu.github.io/scportal/autoselect/')
   })
 })

@@ -1,276 +1,113 @@
 <template>
-  <div>
-    <!-- Hero Section -->
-    <HeroSection />
+  <div class="f-wrap" data-public-chain>
+    <div class="f-head-block s-head">
+      <h1>Find a study, a metric or a method</h1>
+      <p class="f-lead">One search over the public records behind these single-cell sites. Each result links to every page that shows it, and to GEO, the paper, the code.</p>
+    </div>
 
-    <!-- Connected Journey Section -->
-    <FlagshipJourney />
-
-    <!-- Task Route Navigation -->
-    <TaskRouteNavigator />
-
-    <!-- Features Section -->
-    <section class="py-14 sm:py-20 bg-dark-50/70 dark:bg-dark-900/50">
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-semibold text-dark-900 dark:text-white mb-4">
-            Where to Start
-          </h2>
-          <p class="text-dark-600 dark:text-dark-400 max-w-2xl mx-auto">
-            Choose the dataset, model, continuity view, or benchmark page you need without guessing where to begin.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- iAODE Dataset Browser -->
-          <FeatureCard
-            title="Dataset Collection"
-            :description="`${totals.studies} public scATAC-seq and scRNA-seq studies, each linked to every site that describes it.`"
-            to="/datasets"
-            link-text="Browse Datasets"
-            variant="primary"
-            :stats="[
-              { label: 'scATAC-seq', value: atac.length },
-              { label: 'scRNA-seq', value: rna.length }
-            ]"
-          >
-            <template #icon>
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3" />
-                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
-                <path d="M3 12a9 3 0 0 0 18 0" />
-              </svg>
-            </template>
-          </FeatureCard>
-
-          <!-- iAODE Continuity Explorer -->
-          <FeatureCard
-            title="Continuity Explorer"
-            :description="`${totals.simulated} simulated trajectories with known continuity, in PCA and UMAP views, with the metrics they produce.`"
-            to="/explorer"
-            link-text="Open Continuity Explorer"
-            variant="accent"
-            :stats="[
-              { label: 'Runs', value: totals.simulated },
-              { label: 'Types', value: '4' }
-            ]"
-          >
-            <template #icon>
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18" />
-                <path d="m19 9-5 5-4-4-3 3" />
-              </svg>
-            </template>
-          </FeatureCard>
-
-          <!-- LAIOR Benchmarking -->
-          <FeatureCard
-            title="Evaluation Metrics"
-            :description="`The ${totals.metrics} metrics of the benchmark sites, each linked to its page on every site that uses it.`"
-            to="/benchmarks"
-            link-text="View Metrics"
-            variant="emerald"
-            :stats="[
-              { label: 'Metrics', value: totals.metrics },
-              { label: 'Sites', value: '6' }
-            ]"
-          >
-            <template #icon>
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" x2="18" y1="20" y2="10" />
-                <line x1="12" x2="12" y1="20" y2="4" />
-                <line x1="6" x2="6" y1="20" y2="14" />
-              </svg>
-            </template>
-          </FeatureCard>
-
-          <!-- Model Catalog -->
-          <FeatureCard
-            title="Model Catalog"
-            description="The 23 models of the LAIOR benchmark in six categories, with the other sites that compare the same model."
-            to="/models"
-            link-text="View Models"
-            variant="purple"
-            :stats="[
-              { label: 'Categories', value: '6' },
-              { label: 'Models', value: '23' }
-            ]"
-          >
-            <template #icon>
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                <circle cx="12" cy="12" r="4" />
-              </svg>
-            </template>
-          </FeatureCard>
-
-          <FeatureCard
-            title="AutoSelect"
-            description="Describe a lightweight task profile and get a transparent method recommendation or an evidence-aware refusal. No expression matrix is uploaded."
-            to="/autoselect"
-            link-text="Open AutoSelect"
-            variant="primary"
-          />
-
-          <!-- Metrics Reference -->
-          <FeatureCard
-            title="Metrics Reference"
-            description="Look up evaluation metric definitions and see when to use each one."
-            to="/benchmarks#metrics"
-            link-text="View Metrics"
-            variant="primary"
-          >
-            <template #icon>
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-              </svg>
-            </template>
-          </FeatureCard>
-
-          <!-- Statistics -->
-          <FeatureCard
-            title="Dataset Statistics"
-            description="Open dataset statistics and scan cell counts, peak counts, and distribution views."
-            href="https://peterponyu.github.io/iAODE/statistics/"
-            link-text="View Statistics"
-            variant="accent"
-          >
-            <template #icon>
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                <path d="M2 12h20" />
-              </svg>
-            </template>
-          </FeatureCard>
-        </div>
+    <div ref="stage" class="f-stage s-find" :class="{ 'is-asked': found.length }" role="search">
+      <div class="f-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+        <input id="q" ref="field" v-model="address.q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Tissue, GEO number, method …" aria-label="Search studies, simulated runs, metrics, methods and packages" @focus="onField" @keydown.esc="address.q = ''" @keydown.enter="($event.target as HTMLInputElement).blur()">
+        <button v-if="address.q" class="s-clear" type="button" aria-label="Clear the search" @click="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
       </div>
-    </section>
+      <p class="s-say">
+        <template v-if="asked && !found.length">Nothing fits <b>{{ address.q.trim() }}</b>. Try a tissue, a GEO number, or the name of a metric or method, such as</template>
+        <template v-else>Try</template>
+        <button v-for="example in examples" :key="example.text" type="button" class="f-link" :data-kind="example.kind" @click="address.q = example.text">{{ example.text }}</button>
+      </p>
+      <p class="s-hidden" role="status">{{ asked ? summary : '' }}</p>
+      <HoldingsPlate :lit="lit" :pointed="pointed" :query="address.q" @pick="pick" />
+    </div>
 
-    <!-- Data Sources Section -->
-    <section class="py-14 sm:py-20">
-      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-semibold text-dark-900 dark:text-white mb-4">
-            Data Modalities
-          </h2>
-          <p class="text-dark-600 dark:text-dark-400 max-w-2xl mx-auto">
-            Studies of each type, by the site that describes them
-          </p>
+    <template v-if="asked">
+      <section v-for="group in found" :key="group.kind" class="s-group" :data-kind="group.kind" :aria-labelledby="`g-${group.kind}`">
+        <div class="s-group-head">
+          <h2 :id="`g-${group.kind}`"><span class="f-num">{{ amount(group) }}</span> {{ noun(group) }}</h2>
+          <NuxtLink v-if="tables[group.kind]" class="f-link" :to="`${tables[group.kind]!.to}?q=${encodeURIComponent(address.q.trim())}`">{{ tables[group.kind]!.label }}</NuxtLink>
         </div>
+        <ul class="s-rows">
+          <EntryRow v-for="entry in group.entries.slice(0, open.has(group.kind) ? undefined : first)" :key="entry.id" :entry="entry" :query="address.q" @point="pointed = $event" />
+        </ul>
+        <button v-if="group.entries.length > first && !open.has(group.kind)" type="button" class="f-btn is-quiet" @click="open.add(group.kind)">Show {{ group.entries.length - first }} more</button>
+      </section>
+    </template>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          <!-- scATAC-seq -->
-          <NuxtLink to="/datasets" class="relative p-8 rounded-2xl border border-dark-200 dark:border-dark-800 bg-gradient-to-br from-primary-50 to-white dark:from-primary-950/30 dark:to-dark-900 cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/10 hover:-translate-y-1 hover:border-primary-300 dark:hover:border-primary-700 block">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary-600 text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M10.5 20.5 10 18a2 2 0 0 1 2-2h.5" />
-                  <path d="M20.5 10.5 18 10a2 2 0 0 1-2 2v.5" />
-                  <path d="M13.5 3.5 14 6a2 2 0 0 1-2 2h-.5" />
-                  <path d="M3.5 13.5 6 14a2 2 0 0 1 2-2v-.5" />
-                  <circle cx="12" cy="12" r="2" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-bold text-dark-900 dark:text-white">scATAC-seq</h3>
-                <p class="text-sm text-dark-500 dark:text-dark-400">Chromatin Accessibility</p>
-              </div>
-            </div>
-            <ul class="space-y-2 text-sm text-dark-600 dark:text-dark-400">
-              <li v-for="site in sitesOf(atac)" :key="site.site" class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                {{ site.label }}: {{ site.count }} studies
-              </li>
-            </ul>
-          </NuxtLink>
-
-          <!-- scRNA-seq -->
-          <NuxtLink to="/datasets" class="relative p-8 rounded-2xl border border-dark-200 dark:border-dark-800 bg-gradient-to-br from-accent-50 to-white dark:from-accent-950/30 dark:to-dark-900 cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-accent-500/10 hover:-translate-y-1 hover:border-accent-300 dark:hover:border-accent-700 block">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-accent-600 text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
-                  <line x1="12" x2="12" y1="2" y2="12" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-bold text-dark-900 dark:text-white">scRNA-seq</h3>
-                <p class="text-sm text-dark-500 dark:text-dark-400">Gene Expression</p>
-              </div>
-            </div>
-            <ul class="space-y-2 text-sm text-dark-600 dark:text-dark-400">
-              <li v-for="site in sitesOf(rna)" :key="site.site" class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                {{ site.label }}: {{ site.count }} studies
-              </li>
-            </ul>
-          </NuxtLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="relative overflow-hidden border-t border-dark-800 bg-dark-900 py-14 sm:py-20">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-500/70 to-transparent" />
-      <div class="pointer-events-none absolute left-1/2 top-1/2 h-96 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-600/10 blur-3xl" />
-      <div class="container relative mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4">
-          Start Exploring
-        </h2>
-        <p class="text-dark-300 max-w-2xl mx-auto mb-8">
-          Access single-cell datasets and evaluation metrics.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <NuxtLink
-            to="/datasets"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-dark-900 font-medium hover:bg-dark-100 transition-colors"
-          >
-            Browse Datasets
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </NuxtLink>
-          <a
-            href="https://github.com/PeterPonyu/scportal"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-white/30 text-white font-medium hover:bg-white/10 transition-colors"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-            View on GitHub
-          </a>
-        </div>
-      </div>
+    <section v-else class="s-steps" aria-labelledby="steps">
+      <h2 id="steps">From the data to the code</h2>
+      <ol>
+        <li v-for="step in list" :key="step.id" :data-kind="step.id">
+          <h3><NuxtLink :to="step.to">{{ step.name }}</NuxtLink></h3>
+          <p>{{ step.text }}</p>
+          <p class="s-links"><a v-for="link in step.links" :key="link.href" class="f-link" :href="link.href">{{ link.label }}</a></p>
+        </li>
+      </ol>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { countBySite, studies, totals, type StudyCard } from '~/utils/publicIndex'
+import { search, steps, studies, type Entry, type Found, type Kind } from '~/utils/catalog'
 
-const atac = studies.filter((study) => study.kind.includes('ATAC'))
-const rna = studies.filter((study) => study.kind.includes('RNA'))
-// The cards and the atlas of scCCVGBen describe the same studies.
-const sitesOf = (list: StudyCard[]) => countBySite(list).filter((site) => site.site !== 'atlas')
-  .map((site) => ({ ...site, label: site.site === 'cards' ? 'scCCVGBen' : site.label }))
-  .sort((a, b) => b.count - a.count)
+usePage('SCPortal: find single-cell studies, metrics and methods', 'One search over 214 public RNA and ATAC studies, 320 simulated runs, 26 metrics, 67 methods and their packages, with every page that shows them.')
 
-// Page metadata
-useSeoMeta({
-  title: 'Single-cell datasets, models, and benchmarks',
-  description: 'Browse curated single-cell datasets, compare continuity views, and review LAIOR benchmark metrics in SCPortal.',
-  ogTitle: 'Single-cell datasets, models, and benchmarks | SCPortal',
-  ogDescription: 'Browse curated single-cell datasets, compare continuity views, and review LAIOR benchmark metrics in SCPortal.',
-  twitterTitle: 'Single-cell datasets, models, and benchmarks | SCPortal',
-  twitterDescription: 'Browse curated single-cell datasets, compare continuity views, and review LAIOR benchmark metrics in SCPortal.'
-})
+const first = 10
+const examples: { text: string, kind: Kind }[] = [
+  { text: 'liver', kind: 'data' }, { text: 'GSE1155', kind: 'data' }, { text: 'ATAC', kind: 'data' },
+  { text: 'branching', kind: 'simulated' }, { text: 'silhouette', kind: 'metrics' }, { text: 'ODE', kind: 'methods' }
+]
+const tables: Partial<Record<Kind, { to: string, label: string }>> = {
+  data: { to: '/datasets/', label: 'Filter and sort in the table' },
+  metrics: { to: '/benchmarks/', label: 'See them among all metrics' },
+  methods: { to: '/models/', label: 'See them among all methods' }
+}
+
+const address = useAddress({ q: '' })
+const stage = ref<HTMLElement>()
+const field = ref<HTMLInputElement>()
+const pointed = ref<string | null>(null)
+const open = reactive(new Set<Kind>())
+
+const found = computed(() => search(address.q))
+const asked = computed(() => /[\p{L}\p{N}]/u.test(address.q))
+const lit = computed(() => asked.value ? new Set(found.value.flatMap((group) => group.entries.map((entry) => entry.id))) : null)
+watch(() => address.q, () => { open.clear(); pointed.value = null })
+
+const amount = (group: Found) => group.kind === 'simulated' ? group.entries.reduce((sum, entry) => sum + entry.marks, 0) : group.entries.length
+const nouns: Record<Kind, [string, string]> = {
+  data: ['study', 'studies'], simulated: ['simulated run', 'simulated runs'], metrics: ['metric', 'metrics'], methods: ['method', 'methods'], code: ['further package', 'further packages']
+}
+const noun = (group: Found) => nouns[group.kind][amount(group) === 1 ? 0 : 1]
+const summary = computed(() => found.value.map((group) => `${amount(group)} ${noun(group)}`).join(', ') || 'Nothing found')
+
+// on a phone the field goes to the top of the screen, so that results fit between it and the keyboard
+function onField() {
+  if (!matchMedia('(max-width:560px)').matches) return
+  const behavior = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'
+  setTimeout(() => stage.value?.scrollIntoView({ block: 'start', behavior }), 150)
+}
+function clear() {
+  address.q = ''
+  field.value?.focus()
+}
+function pick(entry: Entry) {
+  address.q = entry.kind === 'simulated' ? entry.id.split('-')[0]! : entry.name
+}
+
+const onSite = (site?: string) => studies.filter((study) => study.links.some((link) => link.site === site)).length
+const words: Record<string, { to: string, text: string }> = {
+  data: { to: '/datasets/', text: 'Public RNA and ATAC studies from GEO, by tissue and organism, with the number that each site uses.' },
+  simulated: { to: '/explorer/', text: 'Cells whose continuity is known because it was set. They show how each latent-space metric reacts.' },
+  metrics: { to: '/benchmarks/', text: 'What each score measures, which direction is better, and where it is defined.' },
+  methods: { to: '/models/', text: 'The 13 methods of the papers, and the methods, graph encoders and cell graphs they are compared with.' },
+  choice: { to: '/autoselect/', text: 'A demonstration with made-up scores: say what counts for you and watch the order change.' },
+  code: { to: '/models/', text: 'The results are in the papers. Each of the 13 methods is a package; four more have no article.' }
+}
+const list = steps.map((step) => ({
+  ...step, ...words[step.id]!,
+  links: step.links.map((link) => {
+    const count = step.id === 'data' ? onSite(link.site) : 0
+    return { ...link, label: count ? `${link.label} ${count}` : link.label }
+  })
+}))
 </script>

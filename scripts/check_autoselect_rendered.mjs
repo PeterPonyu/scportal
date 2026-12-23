@@ -33,20 +33,14 @@ if (!/<title>[^<]*AutoSelect/i.test(html)) {
   fail('title must contain AutoSelect')
 }
 
-if (!html.includes('No expression matrix')) {
-  fail('missing privacy sentence No expression matrix')
+if (!/made-up scores/i.test(html)) {
+  fail('the page must say that the scores of the demonstration are made up')
 }
 
-if (!html.includes('Quick')) {
-  fail('missing Quick label')
-}
-
-if (!html.includes('Advanced')) {
-  fail('missing Advanced label')
-}
-
-if (!html.includes('Synthetic evidence preview')) {
-  fail('missing Synthetic evidence preview')
+for (const name of ['Method A', 'Method B', 'Method C']) {
+  if (!html.includes(name)) {
+    fail(`missing the invented ${name}`)
+  }
 }
 
 if (!html.includes('Published methods')) {
