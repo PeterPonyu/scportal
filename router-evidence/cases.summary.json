@@ -1,0 +1,77 @@
+{
+  "synthetic": true,
+  "rows": [
+    {
+      "accession": "GSE277292",
+      "id": "gse277292_dapp1",
+      "role": "application_case",
+      "biology": "mouse LSK Dapp1 knockout versus wild type",
+      "claimCeiling": "workflow applicability; method-selection recommendation; hypothesis-generating biological concordance",
+      "compiled": false,
+      "geoObservationsAdded": false,
+      "outcome": {
+        "status": "REFUSED",
+        "code": "INSUFFICIENT_EVIDENCE",
+        "methodId": null
+      },
+      "nonclaimScan": {
+        "ok": true,
+        "hits": []
+      }
+    },
+    {
+      "accession": "GSE278673",
+      "id": "gse278673_radiation",
+      "role": "application_case",
+      "biology": "mouse LSK total-body radiation injury time course",
+      "claimCeiling": "workflow applicability; method-selection recommendation; hypothesis-generating biological concordance",
+      "compiled": false,
+      "geoObservationsAdded": false,
+      "outcome": {
+        "status": "REFUSED",
+        "code": "INSUFFICIENT_EVIDENCE",
+        "methodId": null
+      },
+      "nonclaimScan": {
+        "ok": true,
+        "hits": []
+      }
+    },
+    {
+      "accession": "GSE280145",
+      "id": "gse280145_sleep_deprivation",
+      "role": "supplemental_case",
+      "biology": "sleep-deprivation stress, non-trajectory supplemental case",
+      "claimCeiling": "workflow applicability; method-selection recommendation; hypothesis-generating biological concordance",
+      "compiled": false,
+      "geoObservationsAdded": false,
+      "outcome": {
+        "status": "REFUSED",
+        "code": "INSUFFICIENT_EVIDENCE",
+        "methodId": null
+      },
+      "nonclaimScan": {
+        "ok": true,
+        "hits": []
+      }
+    },
+    {
+      "accession": "GSE280270",
+      "id": "gse280270_ucb_tpo",
+      "role": "external_holdout",
+      "biology": "human UCB TPO-induced megakaryocyte differentiation D0-D14",
+      "claimCeiling": "workflow applicability; method-selection recommendation; hypothesis-generating biological concordance",
+      "compiled": false,
+      "geoObservationsAdded": false,
+      "outcome": {
+        "status": "REFUSED",
+        "code": "INSUFFICIENT_EVIDENCE",
+        "methodId": null
+      },
+      "nonclaimScan": {
+        "ok": true,
+        "hits": []
+      }
+    }
+  ]
+}

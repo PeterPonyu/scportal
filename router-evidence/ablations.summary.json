@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "protocolVersion": "router-validation-v1",
+  "routerVersion": "router-core-v1",
+  "seed": 20260823,
+  "generatedAt": "2026-08-30T08:39:45.563Z",
+  "foldIds": [
+    "logo-synthetic-contract-fixture-branch",
+    "logo-synthetic-contract-fixture-sparse",
+    "logo-synthetic-contract-fixture-linear"
+  ],
+  "ablations": [
+    {
+      "id": "without_context_similarity",
+      "status": "expressible",
+      "regretDelta": "non_evaluable"
+    },
+    {
+      "id": "without_latent_geometry",
+      "status": "expressible",
+      "regretDelta": "non_evaluable"
+    },
+    {
+      "id": "without_continuity_trajectory",
+      "status": "expressible",
+      "regretDelta": "non_evaluable"
+    },
+    {
+      "id": "without_resource_constraints",
+      "status": "expressible",
+      "regretDelta": "non_evaluable"
+    },
+    {
+      "id": "weak_bootstrap",
+      "status": "expressible",
+      "regretDelta": "non_evaluable"
+    },
+    {
+      "id": "without_missingness_penalty",
+      "status": "unsupported",
+      "reason": "Landed RouterOptions cannot disable the missingness penalty; do not invent a ranker fork"
+    },
+    {
+      "id": "without_pareto",
+      "status": "unsupported",
+      "reason": "Landed RouterOptions cannot disable Pareto; do not invent a Pareto-off fork"
+    }
+  ],
+  "stability": {
+    "seeds": [
+      20260823,
+      20260824,
+      20260825,
+      20260826,
+      20260827
+    ],
+    "weightPerturbationFraction": 0.1,
+    "top3Jaccard": {
+      "mean": "non_evaluable"
+    },
+    "roleRetention": {
+      "mean": "non_evaluable"
+    }
+  }
+}

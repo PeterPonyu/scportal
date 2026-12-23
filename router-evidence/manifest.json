@@ -1,0 +1,49 @@
+{
+  "evidenceVersion": "router-evidence-synthetic-v1",
+  "protocolVersion": "router-validation-v1",
+  "routerVersion": "router-core-v1",
+  "claimStatus": "software_resource",
+  "synthetic": true,
+  "files": [
+    {
+      "name": "claim-status.json",
+      "sha256": "3dcdea41254388893f0df7676a43c9264114b6e08fd50c79c82d6837cebb6aa0",
+      "bytes": 596
+    },
+    {
+      "name": "primary.aggregates.json",
+      "sha256": "8b248ede9b66617e9fbc9f18f8c0e3b5500158d4aea33a6a458c5677566b5c83",
+      "bytes": 543
+    },
+    {
+      "name": "ablations.summary.json",
+      "sha256": "fddfde0f5122f2e4e3b475115ec82c41a28d9dfdcaea9af3fd09aad2c7a9f7b5",
+      "bytes": 1595
+    },
+    {
+      "name": "external-holdout.json",
+      "sha256": "54d2e8190d83bf7ebc1e242af2fe51a0bccea75376885d712e54b1aa03bc3060",
+      "bytes": 101
+    },
+    {
+      "name": "config-smoke.json",
+      "sha256": "e4b32dbd67d71ac611f6a016f5168e61c086ec627583cabdfe0fed4e7835701c",
+      "bytes": 370
+    },
+    {
+      "name": "cases.summary.json",
+      "sha256": "3dad2da66b6725dce2bf3bb26cc6d4420088992023c88e5c75bb869f307c6f9d",
+      "bytes": 2321
+    },
+    {
+      "name": "report.md",
+      "sha256": "12d3e3cd8304cd220c9c7700b408902dc68690b7e1d03aabf8c665e40f64fa23",
+      "bytes": 9029
+    },
+    {
+      "name": "hashes.json",
+      "sha256": "ebd29afad9bd9cbcfb072cc93b106c407f022e20ed02b35145e58fc51a981bb1",
+      "bytes": 648
+    }
+  ]
+}

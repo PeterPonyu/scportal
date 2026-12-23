@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "protocolVersion": "router-validation-v1",
+  "routerVersion": "router-core-v1",
+  "seed": 20260823,
+  "generatedAt": "2026-08-30T08:39:45.224Z",
+  "aggregates": {
+    "paired_normalized_regret_improvement_vs_global_average": {
+      "evaluableTaskCount": 0,
+      "studyCount": 3,
+      "replicates": 5000,
+      "seed": 20260823,
+      "median": "non_evaluable",
+      "mean": "non_evaluable",
+      "p2_5": "non_evaluable",
+      "p97_5": "non_evaluable"
+    },
+    "expectedCalibrationError": "non_evaluable"
+  }
+}
