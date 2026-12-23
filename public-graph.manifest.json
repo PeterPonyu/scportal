@@ -18,21 +18,7 @@
       "gahib_site": "GAHIB Companion Site"
     }
   },
-  "resources": [
-    {
-      "id": "model_router",
-      "name": "Model Router",
-      "kind": "local_execution_infrastructure",
-      "availability": "local_only",
-      "public_url": "https://github.com/PeterPonyu/model-router",
-      "runtime_endpoint": null,
-      "disclosure": "Local-only model routing infrastructure; no public browser API.",
-      "related_sites": [
-        "homepage",
-        "scportal"
-      ]
-    }
-  ],
+  "resources": [],
   "sites": [
     {
       "id": "homepage",
@@ -53,9 +39,10 @@
       },
       "related_sites": [
         "scportal",
-        "mrna_intersection",
         "liora_benchmarks",
+        "mrna_intersection",
         "iaode_pages",
+        "mccvae",
         "scccvgben",
         "scccvgben_atlas",
         "gahib_site"
@@ -93,6 +80,7 @@
         "liora_benchmarks",
         "mrna_intersection",
         "iaode_pages",
+        "mccvae",
         "scccvgben",
         "scccvgben_atlas",
         "gahib_site"
@@ -127,7 +115,11 @@
       "related_sites": [
         "homepage",
         "scportal",
-        "scccvgben"
+        "iaode_pages",
+        "mccvae",
+        "scccvgben",
+        "scccvgben_atlas",
+        "gahib_site"
       ],
       "source_repo": "PeterPonyu/liora-ui",
       "deploy_repo": "PeterPonyu/liora-ui"
@@ -183,14 +175,19 @@
       "presentation": {
         "homepage": {
           "kind": "Public Surface",
-          "summary": "Public-facing iAODE destination for datasets, explorer pages, and project overview content.",
+          "summary": "Simulated trajectories in the Continuity Explorer, 113 public studies in the dataset browser, and their statistics.",
           "cta_label": "Open iAODE Pages"
         }
       },
       "related_sites": [
         "homepage",
         "scportal",
-        "iaode_workspace"
+        "liora_benchmarks",
+        "iaode_workspace",
+        "mccvae",
+        "scccvgben",
+        "scccvgben_atlas",
+        "gahib_site"
       ],
       "source_repo": "PeterPonyu/iAODE",
       "deploy_repo": "PeterPonyu/iAODE"
@@ -232,25 +229,32 @@
       "surface_kind": "pages",
       "surface_group": "mccvae",
       "canonical_url": "https://peterponyu.github.io/MCCVAE/",
-      "role": "landing_only",
-      "availability": "landing_only",
+      "role": "microsite",
+      "availability": "public",
       "indexing": {
-        "mode": "noindex_follow"
+        "mode": "index_follow"
       },
       "visibility": {
-        "homepage": "hidden",
-        "homepage_order": null,
-        "scportal": "hidden",
-        "sitemap": false
+        "homepage": "secondary",
+        "homepage_order": 6,
+        "scportal": "featured",
+        "sitemap": true
       },
       "presentation": {
         "homepage": {
-          "boundary_note": "Maintained as a landing-only reference surface, so the homepage does not present it as an actively browsable public tool."
+          "kind": "Microsite",
+          "summary": "Portal of the MCCVAE benchmark: public scRNA-seq and scATAC-seq studies, 13 metrics and 29 baseline models.",
+          "cta_label": "Open MCCVAE"
         }
       },
       "related_sites": [
         "homepage",
-        "scportal"
+        "scportal",
+        "liora_benchmarks",
+        "iaode_pages",
+        "scccvgben",
+        "scccvgben_atlas",
+        "gahib_site"
       ],
       "source_repo": "PeterPonyu/MCCVAE",
       "deploy_repo": "PeterPonyu/MCCVAE"
@@ -283,7 +287,10 @@
         "homepage",
         "scportal",
         "liora_benchmarks",
-        "scccvgben_atlas"
+        "iaode_pages",
+        "mccvae",
+        "scccvgben_atlas",
+        "gahib_site"
       ],
       "source_repo": "PeterPonyu/scCCVGBen",
       "deploy_repo": "PeterPonyu/scccvgben-next"
@@ -315,7 +322,11 @@
       "related_sites": [
         "homepage",
         "scportal",
-        "scccvgben"
+        "liora_benchmarks",
+        "iaode_pages",
+        "mccvae",
+        "scccvgben",
+        "gahib_site"
       ],
       "source_repo": "PeterPonyu/scCCVGBen",
       "deploy_repo": "PeterPonyu/scCCVGBen"
@@ -346,7 +357,12 @@
       },
       "related_sites": [
         "homepage",
-        "scportal"
+        "scportal",
+        "liora_benchmarks",
+        "iaode_pages",
+        "mccvae",
+        "scccvgben",
+        "scccvgben_atlas"
       ],
       "source_repo": "PeterPonyu/gahib-site",
       "deploy_repo": "PeterPonyu/gahib-site"

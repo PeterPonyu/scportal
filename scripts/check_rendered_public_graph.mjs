@@ -162,10 +162,10 @@ for (const check of checks) {
   }
 
   if (check.routeId === 'autoselect') {
-    for (const required of ['Published methods', 'synthetic', 'Model Router', 'Local infrastructure']) {
+    for (const required of ['Published methods', 'synthetic']) {
       if (!html.toLowerCase().includes(required.toLowerCase())) {
         failed = true
-        console.error(`FAIL ${check.file}: missing AutoSelect scope/resource marker ${required}`)
+        console.error(`FAIL ${check.file}: missing AutoSelect scope marker ${required}`)
       }
     }
   }

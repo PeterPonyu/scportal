@@ -17,7 +17,7 @@
             <span class="truncate bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-lg font-bold text-transparent">
               SCPortal
             </span>
-            <span class="hidden text-xs text-dark-500 dark:text-dark-400 sm:block">
+            <span class="hidden text-xs text-dark-500 dark:text-dark-400 sm:block lg:hidden xl:block">
               Datasets, benchmarks, and models
             </span>
           </div>
@@ -167,7 +167,7 @@
 </template>
 
 <script setup lang="ts">
-import { getResourceLink, homepageLink, scportalAutoselectUrl, shellScportalSites } from '~/utils/publicGraph'
+import { homepageLink, resourcesUrl, shellScportalSites } from '~/utils/publicGraph'
 
 const colorMode = useColorMode()
 const mobileMenuOpen = ref(false)
@@ -176,7 +176,7 @@ const resourcesOpen = ref(false)
 const navItems = [
   { to: '/', label: 'Home' },
   { to: '/datasets', label: 'Datasets' },
-  { to: '/explorer', label: 'Continuity Explorer' },
+  { to: '/explorer', label: 'Explorer' },
   { to: '/benchmarks', label: 'Benchmarks' },
   { to: '/models', label: 'Models' },
   { to: '/autoselect', label: 'AutoSelect' },
@@ -185,12 +185,11 @@ const navItems = [
 
 const externalNavItems = [
   { href: homepageLink.canonical_url, label: homepageLink.name },
-  { href: scportalAutoselectUrl, label: 'AutoSelect' },
+  { href: resourcesUrl, label: 'Index of data sets, metrics and methods' },
   ...shellScportalSites.map((site) => ({
     href: site.canonical_url,
     label: site.name,
   })),
-  { href: getResourceLink('model_router').href, label: 'Model Router · Local infrastructure' },
 ]
 
 function toggleColorMode() {

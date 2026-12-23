@@ -27,12 +27,12 @@
           <h2 class="text-2xl font-bold text-dark-900 dark:text-white mb-6">Overview</h2>
           <div class="prose dark:prose-invert max-w-none">
             <p class="text-dark-600 dark:text-dark-400 mb-4">
-              <strong>SCPortal</strong> helps you browse curated single-cell datasets, compare continuity views, and review benchmark metrics across the connected iAODE and LAIOR resources.
-              It brings 683 datasets, continuity exploration, and benchmark references into one clear starting point.
+              <strong>SCPortal</strong> is the starting point for the public sites of the benchmark papers: iAODE, LAIOR, MCCVAE, scCCVGBen and GAHIB.
+              It lists their {{ totals.studies }} public studies, {{ totals.metrics }} metrics and {{ totals.methods }} methods, and links each entry to every site that shows it.
             </p>
             <p class="text-dark-600 dark:text-dark-400 mb-4">
-              Use SCPortal to choose the next page for the task at hand: open iAODE for dataset browsing and continuity exploration, or open LAIOR for model pages and metric results.
-              The linked sites keep the full interactive experience and continue to host the underlying data on their original project pages.
+              iAODE holds the dataset browser and the simulated trajectories. LAIOR, MCCVAE, scCCVGBen and GAHIB describe the studies, metrics and methods of their benchmarks.
+              The data and the results stay on these sites and in the papers.
             </p>
           </div>
         </section>
@@ -213,6 +213,8 @@
 </template>
 
 <script setup lang="ts">
+import { totals } from '~/utils/publicIndex'
+
 // Page metadata
 useSeoMeta({
   title: 'About',
@@ -224,9 +226,9 @@ useSeoMeta({
 })
 
 const technologies = [
-  { name: 'Nuxt', version: '3.15+', icon: 'N' },
-  { name: 'Vue', version: '3.5+', icon: 'V' },
-  { name: 'Tailwind CSS', version: '4.0', icon: 'T' },
-  { name: 'TypeScript', version: '5.7+', icon: 'TS' }
+  { name: 'Nuxt', version: '4.5', icon: 'N' },
+  { name: 'Vue', version: '3.5', icon: 'V' },
+  { name: 'Tailwind CSS', version: '3.4', icon: 'T' },
+  { name: 'TypeScript', version: '5', icon: 'TS' }
 ]
 </script>

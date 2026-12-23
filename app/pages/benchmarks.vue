@@ -14,7 +14,7 @@
           Evaluation Metrics
         </h1>
         <p class="text-dark-300 max-w-2xl text-lg">
-          Review 24 benchmark metrics used to compare 23 single-cell analysis models across 66 datasets.
+          The {{ totals.metrics }} metrics of the benchmark sites, and the {{ models.length }} models that LAIOR compares on 66 datasets.
         </p>
       </div>
     </div>
@@ -63,29 +63,40 @@
         </div>
       </a>
 
-      <!-- Metric Categories -->
-      <div class="mb-12" id="metrics">
-        <h2 class="text-2xl font-bold text-dark-900 dark:text-white mb-6">Evaluation Metrics</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div
-            v-for="category in metricCategories"
-            :key="category.name"
-            class="p-6 rounded-2xl border border-dark-200 dark:border-dark-800 bg-white dark:bg-dark-900"
-          >
-            <div
-              class="flex h-12 w-12 items-center justify-center rounded-xl mb-4"
-              :class="category.bgClass"
-            >
-              <component :is="category.icon" class="h-6 w-6 text-white" />
-            </div>
-            <h3 class="font-semibold text-dark-900 dark:text-white mb-2">{{ category.name }}</h3>
-            <ul class="text-sm text-dark-600 dark:text-dark-400 space-y-1">
-              <li v-for="metric in category.metrics" :key="metric" class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-current opacity-50" />
-                {{ metric }}
-              </li>
-            </ul>
-          </div>
+      <!-- Metrics and the sites that use them -->
+      <div id="metrics" class="mb-12">
+        <h2 class="mb-2 text-2xl font-bold text-dark-900 dark:text-white">Evaluation Metrics</h2>
+        <p class="mb-6 text-dark-600 dark:text-dark-400">
+          The benchmark sites use the same metrics. Each dot opens the page of that site.
+        </p>
+        <div class="overflow-x-auto rounded-2xl border border-dark-200 bg-white dark:border-dark-800 dark:bg-dark-900">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-dark-600 dark:text-dark-400">
+                <th scope="col" class="px-6 py-3 text-left font-medium">Metric</th>
+                <th v-for="site in metricSites" :key="site.site" scope="col" class="whitespace-nowrap px-3 py-3 text-center font-medium">{{ site.label }}</th>
+              </tr>
+            </thead>
+            <tbody v-for="family in metricFamilies" :key="family.name">
+              <tr class="border-t border-dark-200 bg-dark-50 dark:border-dark-800 dark:bg-dark-950">
+                <th scope="colgroup" :colspan="metricSites.length + 1" class="px-6 py-2 text-left font-semibold text-dark-900 dark:text-white">{{ family.name }}</th>
+              </tr>
+              <tr v-for="metric in family.metrics" :key="metric.id" class="border-t border-dark-100 dark:border-dark-800">
+                <th scope="row" class="whitespace-nowrap px-6 py-1.5 text-left font-normal text-dark-700 dark:text-dark-200">{{ metric.name }}</th>
+                <td v-for="site in metricSites" :key="site.site" class="px-3 py-1.5 text-center">
+                  <a
+                    v-if="hrefOf(metric, site.site)"
+                    :href="hrefOf(metric, site.site)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    :aria-label="`${metric.name} on ${site.label}`"
+                    :title="`${metric.name} on ${site.label}`"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-emerald-100 dark:hover:bg-emerald-950"
+                  ><span class="h-2.5 w-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400" /></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -100,17 +111,20 @@
           >
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-semibold text-dark-900 dark:text-white">{{ category.name }}</h3>
-              <span class="text-sm text-dark-500 dark:text-dark-400">{{ category.count }} models</span>
+              <span class="text-sm text-dark-500 dark:text-dark-400">{{ category.count }} {{ category.count === 1 ? 'model' : 'models' }}</span>
             </div>
             <p class="text-sm text-dark-600 dark:text-dark-400 mb-4">{{ category.description }}</p>
             <div class="flex flex-wrap gap-2">
-              <span
+              <a
                 v-for="model in category.models"
-                :key="model"
-                class="inline-flex px-2 py-1 text-xs font-medium rounded-md bg-dark-100 dark:bg-dark-800 text-dark-700 dark:text-dark-300"
+                :key="model.slug"
+                :href="model.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex px-2 py-1 text-xs font-medium rounded-md bg-dark-100 dark:bg-dark-800 text-dark-700 dark:text-dark-300 transition-colors hover:bg-emerald-100 hover:text-emerald-800 dark:hover:bg-emerald-950 dark:hover:text-emerald-300"
               >
-                {{ model }}
-              </span>
+                {{ model.name }}
+              </a>
             </div>
           </div>
         </div>
@@ -168,7 +182,7 @@
       />
 
       <!-- CTA -->
-      <div class="flex flex-wrap justify-center gap-4">
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
         <a
           href="https://peterponyu.github.io/liora-ui/"
           target="_blank"
@@ -202,6 +216,7 @@
 
 <script setup lang="ts">
 import { getRouteDestinations } from '~/utils/publicGraph'
+import { metricFamilies, models, totals, type MetricRow } from '~/utils/publicIndex'
 
 // Page metadata
 useSeoMeta({
@@ -210,122 +225,30 @@ useSeoMeta({
 })
 
 const routeDestinations = getRouteDestinations('benchmarks')
+const siteOrder = ['iaode', 'laior', 'mccvae', 'cards', 'atlas', 'gahib']
+
+const metricSites = [...new Map(metricFamilies.flatMap((family) => family.metrics.flatMap((metric) => metric.links))
+  .map((link) => [link.site, { site: link.site, label: link.label }])).values()]
+  .sort((x, y) => siteOrder.indexOf(x.site) - siteOrder.indexOf(y.site))
 
 const stats = [
-  { value: '23', label: 'Models' },
-  { value: '66', label: 'Datasets' },
-  { value: '24', label: 'Metrics' },
-  { value: '6', label: 'Categories' }
+  { value: totals.metrics, label: 'Metrics' },
+  { value: metricSites.length, label: 'Sites that use them' },
+  { value: models.length, label: 'LAIOR models' },
+  { value: 66, label: 'LAIOR datasets' }
 ]
 
-// Metric icons
-const ClusteringIcon = defineComponent({
-  render() {
-    return h('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }, [
-      h('circle', { cx: '6', cy: '6', r: '3' }),
-      h('circle', { cx: '18', cy: '18', r: '3' }),
-      h('path', { d: 'M8.59 13.51 15.42 17.49' }),
-      h('path', { d: 'M15.41 6.51 8.59 10.49' }),
-      h('circle', { cx: '18', cy: '6', r: '3' }),
-      h('circle', { cx: '6', cy: '18', r: '3' })
-    ])
-  }
-})
-
-const DimReductionIcon = defineComponent({
-  render() {
-    return h('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }, [
-      h('path', { d: 'M12 3v18' }),
-      h('path', { d: 'M3 12h18' }),
-      h('circle', { cx: '8', cy: '8', r: '2' }),
-      h('circle', { cx: '16', cy: '16', r: '2' })
-    ])
-  }
-})
-
-const LatentIcon = defineComponent({
-  render() {
-    return h('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }, [
-      h('path', { d: 'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8' }),
-      h('path', { d: 'M12 12L3 7' }),
-      h('path', { d: 'M12 12l9-5' }),
-      h('path', { d: 'M12 12v9' })
-    ])
-  }
-})
-
-const RuntimeIcon = defineComponent({
-  render() {
-    return h('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }, [
-      h('circle', { cx: '12', cy: '12', r: '10' }),
-      h('polyline', { points: '12 6 12 12 16 14' })
-    ])
-  }
-})
-
-const metricCategories = [
-  {
-    name: 'Clustering',
-    bgClass: 'bg-gradient-to-br from-blue-500 to-blue-600',
-    icon: ClusteringIcon,
-    metrics: ['NMI', 'ARI', 'ASW', 'Calinski-Harabasz', 'Davies-Bouldin']
-  },
-  {
-    name: 'Dim. Reduction',
-    bgClass: 'bg-gradient-to-br from-emerald-500 to-emerald-600',
-    icon: DimReductionIcon,
-    metrics: ['Q_local', 'Q_global', 'Trustworthiness', 'Continuity']
-  },
-  {
-    name: 'Latent Space',
-    bgClass: 'bg-gradient-to-br from-purple-500 to-purple-600',
-    icon: LatentIcon,
-    metrics: ['Manifold Dim.', 'Intrinsic Dim.', 'Spectral Decay']
-  },
-  {
-    name: 'Runtime',
-    bgClass: 'bg-gradient-to-br from-amber-500 to-amber-600',
-    icon: RuntimeIcon,
-    metrics: ['Training Time', 'Memory Usage', 'Inference Speed']
-  }
-]
+const hrefOf = (metric: MetricRow, site: string) => metric.links.find((link) => link.site === site)?.href
 
 const modelCategories = [
-  {
-    name: 'Predictive Models',
-    count: 2,
-    description: 'Models focused on prediction tasks',
-    models: ['scGCC', 'CLEAR']
-  },
-  {
-    name: 'Generative Models',
-    count: 10,
-    description: 'VAE-based generative approaches',
-    models: ['scVI', 'scGNN', 'SCALEX', 'CellBLAST', 'scDAC', '...']
-  },
-  {
-    name: 'scATAC-Specific',
-    count: 2,
-    description: 'Chromatin accessibility focused',
-    models: ['PeakVI', 'PoissonVI']
-  },
-  {
-    name: 'Trajectory',
-    count: 1,
-    description: 'Trajectory inference models',
-    models: ['scTour']
-  },
-  {
-    name: 'Geometric',
-    count: 4,
-    description: 'Hyperbolic and geometric approaches',
-    models: ['GMVAE-PGM', 'Poincaré', 'Hyperbolic-Wrapped', 'Learnable-PGM']
-  },
-  {
-    name: 'Disentanglement',
-    count: 4,
-    description: 'Disentangled representation learning',
-    models: ['β-VAE', 'InfoVAE', 'TCVAE', 'DIPVAE']
-  }
-]
+  { id: 'predictive', name: 'Predictive Models', description: 'Encoders trained without reconstruction' },
+  { id: 'generative', name: 'Generative Models', description: 'Encoders and decoders that reconstruct expression' },
+  { id: 'atac-specific', name: 'scATAC-Specific', description: 'Models of chromatin accessibility' },
+  { id: 'trajectory', name: 'Trajectory', description: 'Models that order cells along development' },
+  { id: 'gaussian-geometric', name: 'Geometric', description: 'Gaussian mixtures in flat and hyperbolic space' },
+  { id: 'disentanglement', name: 'Disentanglement', description: 'Regularized VAEs with separate factors' }
+].map((category) => {
+  const own = models.filter((model) => model.category === category.id)
+  return { ...category, count: own.length, models: own }
+})
 </script>

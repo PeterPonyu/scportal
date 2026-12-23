@@ -38,9 +38,8 @@ describe('canonical public graph', () => {
     assert.ok(atlas.related_sites.includes('scccvgben'))
   })
 
-  it('keeps Model Router in the resource layer', () => {
-    assert.deepEqual(manifest.resources.map((resource) => resource.id), ['model_router'])
-    assert.equal(manifest.resources[0].runtime_endpoint, null)
+  it('has no resource that visitors cannot open', () => {
+    assert.deepEqual(manifest.resources, [])
   })
 })
 

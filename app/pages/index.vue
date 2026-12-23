@@ -25,13 +25,13 @@
           <!-- iAODE Dataset Browser -->
           <FeatureCard
             title="Dataset Collection"
-            description="Browse curated single-cell ATAC-seq and RNA-seq datasets from the iAODE and LAIOR repositories in standardized 10X h5 format."
+            :description="`${totals.studies} public scATAC-seq and scRNA-seq studies, each linked to every site that describes it.`"
             to="/datasets"
             link-text="Browse Datasets"
             variant="primary"
             :stats="[
-              { label: 'iAODE', value: '617' },
-              { label: 'LAIOR', value: '66' }
+              { label: 'scATAC-seq', value: atac.length },
+              { label: 'scRNA-seq', value: rna.length }
             ]"
           >
             <template #icon>
@@ -46,13 +46,13 @@
           <!-- iAODE Continuity Explorer -->
           <FeatureCard
             title="Continuity Explorer"
-            description="Compare trajectory structures and continuity metrics across PCA, UMAP, and t-SNE views."
+            :description="`${totals.simulated} simulated trajectories with known continuity, in PCA and UMAP views, with the metrics they produce.`"
             to="/explorer"
             link-text="Open Continuity Explorer"
             variant="accent"
             :stats="[
-              { label: 'Methods', value: '3' },
-              { label: 'Trajectories', value: '4' }
+              { label: 'Runs', value: totals.simulated },
+              { label: 'Types', value: '4' }
             ]"
           >
             <template #icon>
@@ -66,13 +66,13 @@
           <!-- LAIOR Benchmarking -->
           <FeatureCard
             title="Evaluation Metrics"
-            description="Review benchmark metrics for 23 single-cell analysis models across 66 datasets."
+            :description="`The ${totals.metrics} metrics of the benchmark sites, each linked to its page on every site that uses it.`"
             to="/benchmarks"
             link-text="View Metrics"
             variant="emerald"
             :stats="[
-              { label: 'Models', value: '23' },
-              { label: 'Metrics', value: '24' }
+              { label: 'Metrics', value: totals.metrics },
+              { label: 'Sites', value: '6' }
             ]"
           >
             <template #icon>
@@ -87,7 +87,7 @@
           <!-- Model Catalog -->
           <FeatureCard
             title="Model Catalog"
-            description="Compare supported models, see what each category covers, and open the details you need."
+            description="The 23 models of the LAIOR benchmark in six categories, with the other sites that compare the same model."
             to="/models"
             link-text="View Models"
             variant="purple"
@@ -156,7 +156,7 @@
             Data Modalities
           </h2>
           <p class="text-dark-600 dark:text-dark-400 max-w-2xl mx-auto">
-            Comprehensive coverage of single-cell omics data types
+            Studies of each type, by the site that describes them
           </p>
         </div>
 
@@ -179,29 +179,11 @@
               </div>
             </div>
             <ul class="space-y-2 text-sm text-dark-600 dark:text-dark-400">
-              <li class="flex items-center gap-2">
+              <li v-for="site in sitesOf(atac)" :key="site.site" class="flex items-center gap-2">
                 <svg class="h-4 w-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                iAODE: 93 studies, 434 datasets
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                LAIOR: 18 datasets
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                Total: 452 datasets
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-primary-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                Peak accessibility analysis
+                {{ site.label }}: {{ site.count }} studies
               </li>
             </ul>
           </NuxtLink>
@@ -221,29 +203,11 @@
               </div>
             </div>
             <ul class="space-y-2 text-sm text-dark-600 dark:text-dark-400">
-              <li class="flex items-center gap-2">
+              <li v-for="site in sitesOf(rna)" :key="site.site" class="flex items-center gap-2">
                 <svg class="h-4 w-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                iAODE: 20 studies, 183 datasets
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                LAIOR: 48 datasets
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                Total: 231 datasets
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-accent-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                Gene expression profiling
+                {{ site.label }}: {{ site.count }} studies
               </li>
             </ul>
           </NuxtLink>
@@ -291,6 +255,15 @@
 </template>
 
 <script setup lang="ts">
+import { countBySite, studies, totals, type StudyCard } from '~/utils/publicIndex'
+
+const atac = studies.filter((study) => study.kind.includes('ATAC'))
+const rna = studies.filter((study) => study.kind.includes('RNA'))
+// The cards and the atlas of scCCVGBen describe the same studies.
+const sitesOf = (list: StudyCard[]) => countBySite(list).filter((site) => site.site !== 'atlas')
+  .map((site) => ({ ...site, label: site.site === 'cards' ? 'scCCVGBen' : site.label }))
+  .sort((a, b) => b.count - a.count)
+
 // Page metadata
 useSeoMeta({
   title: 'Single-cell datasets, models, and benchmarks',

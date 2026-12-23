@@ -12,6 +12,11 @@
         "cta_label": "Open LAIOR Benchmarks"
       },
       {
+        "site_id": "mccvae",
+        "summary": "Read the study list of the MCCVAE benchmark, for scRNA-seq and scATAC-seq.",
+        "cta_label": "Open MCCVAE"
+      },
+      {
         "site_id": "scccvgben",
         "summary": "See the scCCVGBen benchmark set, dataset coverage, and metadata.",
         "cta_label": "Open scCCVGBen"
@@ -31,6 +36,11 @@
         "cta_label": "Open LAIOR Benchmarks"
       },
       {
+        "site_id": "mccvae",
+        "summary": "Read how the 13 metrics of the MCCVAE benchmark are defined.",
+        "cta_label": "Open MCCVAE"
+      },
+      {
         "site_id": "scccvgben",
         "summary": "Review scCCVGBen model comparisons, metric coverage, and benchmark figures.",
         "cta_label": "Open scCCVGBen"
@@ -47,7 +57,7 @@
       },
       {
         "site_id": "iaode_pages",
-        "summary": "Open the matching iAODE dataset and explorer pages for these metrics.",
+        "summary": "See how the six latent-space metrics react to simulated trajectories.",
         "cta_label": "Open iAODE Pages"
       }
     ]
@@ -58,6 +68,11 @@
         "site_id": "liora_benchmarks",
         "summary": "View model pages, benchmark results, and evaluation details.",
         "cta_label": "Open LAIOR Benchmarks"
+      },
+      {
+        "site_id": "mccvae",
+        "summary": "See the 29 baseline models of the MCCVAE benchmark by family.",
+        "cta_label": "Open MCCVAE"
       },
       {
         "site_id": "scccvgben",
@@ -85,7 +100,7 @@
     "destinations": [
       {
         "site_id": "iaode_pages",
-        "summary": "Open iAODE explorer pages, datasets, and overview content.",
+        "summary": "Open the simulated trajectories, the dataset browser and the statistics pages.",
         "cta_label": "Open iAODE Pages"
       },
       {

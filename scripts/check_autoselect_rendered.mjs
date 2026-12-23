@@ -53,10 +53,8 @@ if (!html.includes('Published methods')) {
   fail('missing the list of published methods')
 }
 
-for (const marker of ['Model Router', 'Local infrastructure']) {
-  if (!html.includes(marker)) {
-    fail(`missing scope/resource marker ${marker}`)
-  }
+if (html.includes('github.com/PeterPonyu/model-router')) {
+  fail('found a link to a private repository')
 }
 
 for (const methodId of ['iVAE', 'CCVGAE', 'LiVAE', 'GAHIB', 'MCCVAE', 'GNODEVAE', 'CODE', 'iAODE', 'LAIOR', 'scRL', 'scFocus', 'CLOP-DiT', 'scCCVGBen']) {

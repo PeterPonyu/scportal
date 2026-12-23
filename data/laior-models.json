@@ -1,0 +1,278 @@
+[
+  {
+    "slug": "scgcc",
+    "name": "scGCC",
+    "full": "Graph Contrastive Clustering",
+    "category": "predictive",
+    "description": "Graph neural network with MoCo-based contrastive learning for single-cell clustering and embedding (encoder-only)",
+    "tags": [
+      "contrastive",
+      "graph",
+      "clustering"
+    ]
+  },
+  {
+    "slug": "clear",
+    "name": "CLEAR",
+    "full": "Contrastive Learning for Enhanced scRNA-seq",
+    "category": "predictive",
+    "description": "MoCo-based contrastive learning framework for learning robust cell representations (encoder-only)",
+    "tags": [
+      "contrastive",
+      "embedding",
+      "batch-robust"
+    ]
+  },
+  {
+    "slug": "scvi",
+    "name": "scVI",
+    "full": "Single-cell Variational Inference",
+    "category": "generative",
+    "description": "Deep generative VAE model for scRNA-seq with probabilistic inference and batch correction",
+    "tags": [
+      "vae",
+      "generative",
+      "batch-correction"
+    ]
+  },
+  {
+    "slug": "scgnn",
+    "name": "scGNN",
+    "full": "Graph Neural Network for Single-Cell",
+    "category": "generative",
+    "description": "Graph autoencoder that models cell-cell relationships through cell graphs for imputation and clustering",
+    "tags": [
+      "graph",
+      "clustering",
+      "imputation"
+    ]
+  },
+  {
+    "slug": "scalex",
+    "name": "SCALEX",
+    "full": "Online Single-Cell Data Integration",
+    "category": "generative",
+    "description": "Scalable VAE for online integration of single-cell data by projecting into batch-invariant space",
+    "tags": [
+      "vae",
+      "batch-correction",
+      "integration"
+    ]
+  },
+  {
+    "slug": "cellblast",
+    "name": "Cell BLAST",
+    "full": "Cell Querying via Neural Embedding",
+    "category": "generative",
+    "description": "Neural network VAE method for cell searching and annotation via unbiased cell embedding",
+    "tags": [
+      "vae",
+      "search",
+      "annotation"
+    ]
+  },
+  {
+    "slug": "scdac",
+    "name": "scDAC",
+    "full": "Deep Adaptive Clustering",
+    "category": "generative",
+    "description": "Deep autoencoder with Dirichlet Process Mixture Model for adaptive cell clustering",
+    "tags": [
+      "clustering",
+      "adaptive",
+      "autoencoder"
+    ]
+  },
+  {
+    "slug": "scdeepcluster",
+    "name": "scDeepCluster",
+    "full": "Deep Clustering with ZINB",
+    "category": "generative",
+    "description": "Autoencoder with Zero-Inflated Negative Binomial reconstruction and DEC-style clustering",
+    "tags": [
+      "clustering",
+      "zinb",
+      "deep-embedded"
+    ]
+  },
+  {
+    "slug": "scdhmap",
+    "name": "scDHMap",
+    "full": "Hyperbolic Diffusion Map",
+    "category": "generative",
+    "description": "Hyperbolic VAE with ZINB reconstruction and t-SNE repulsion for hierarchical cell visualization",
+    "tags": [
+      "hyperbolic",
+      "hierarchical",
+      "visualization"
+    ]
+  },
+  {
+    "slug": "scsmd",
+    "name": "scSMD",
+    "full": "ResNet-based Clustering",
+    "category": "generative",
+    "description": "ResNet autoencoder with mutual information clustering for single-cell analysis",
+    "tags": [
+      "clustering",
+      "cnn",
+      "mutual-information"
+    ]
+  },
+  {
+    "slug": "scdiffusion",
+    "name": "scDiffusion",
+    "full": "Diffusion Model for Single-Cell",
+    "category": "generative",
+    "description": "Conditional diffusion model for high-quality single-cell data generation with cell-type control",
+    "tags": [
+      "diffusion",
+      "generative",
+      "conditional"
+    ]
+  },
+  {
+    "slug": "sivae",
+    "name": "siVAE",
+    "full": "Interpretable Deep Generative Model",
+    "category": "generative",
+    "description": "VAE with structured latent space for interpretable single-cell modeling",
+    "tags": [
+      "vae",
+      "interpretable",
+      "generative"
+    ]
+  },
+  {
+    "slug": "peakvi",
+    "name": "PeakVI",
+    "full": "Peak Variational Inference",
+    "category": "atac-specific",
+    "description": "Deep generative VAE model for single-cell chromatin accessibility peak analysis",
+    "tags": [
+      "vae",
+      "atac-seq",
+      "sparse"
+    ]
+  },
+  {
+    "slug": "poissonvi",
+    "name": "PoissonVI",
+    "full": "Poisson Variational Inference",
+    "category": "atac-specific",
+    "description": "Deep generative VAE model for quantitative scATAC-seq fragment counts using Poisson likelihood",
+    "tags": [
+      "vae",
+      "atac-seq",
+      "poisson"
+    ]
+  },
+  {
+    "slug": "sctour",
+    "name": "scTour",
+    "full": "Trajectory Inference and Ordering",
+    "category": "trajectory",
+    "description": "Trajectory inference VAE for learning cell developmental paths in single-cell data",
+    "tags": [
+      "trajectory",
+      "pseudo-time",
+      "development"
+    ]
+  },
+  {
+    "slug": "gmvae-pgm",
+    "name": "GMVAE (PGM)",
+    "full": "Gaussian Mixture VAE - Product of Experts",
+    "category": "gaussian-geometric",
+    "description": "VAE with Product of Experts Gaussian mixture prior for clustering in Euclidean space",
+    "tags": [
+      "vae",
+      "mixture",
+      "clustering"
+    ]
+  },
+  {
+    "slug": "gmvae-poincare",
+    "name": "GMVAE (Poincaré)",
+    "full": "Hyperbolic Gaussian Mixture VAE",
+    "category": "gaussian-geometric",
+    "description": "GMVAE in hyperbolic Poincaré space for hierarchical cell type relationships",
+    "tags": [
+      "vae",
+      "hyperbolic",
+      "hierarchical"
+    ]
+  },
+  {
+    "slug": "gmvae-hw",
+    "name": "GMVAE (HW)",
+    "full": "Hyperbolic-Wrapped Gaussian Mixture VAE",
+    "category": "gaussian-geometric",
+    "description": "GMVAE using Hyperbolic-Wrapped distributions for hierarchical clustering on Lorentz hyperboloid",
+    "tags": [
+      "vae",
+      "hyperbolic",
+      "wrapped"
+    ]
+  },
+  {
+    "slug": "gmvae-learnable-pgm",
+    "name": "GMVAE (LearnablePGM)",
+    "full": "Learnable Pseudo-Gaussian Manifold VAE",
+    "category": "gaussian-geometric",
+    "description": "GMVAE with learnable curvature PGM for adaptive geometric structure",
+    "tags": [
+      "vae",
+      "learnable-curvature",
+      "pgm"
+    ]
+  },
+  {
+    "slug": "betavae",
+    "name": "β-VAE",
+    "full": "Beta Variational Autoencoder",
+    "category": "disentanglement",
+    "description": "VAE with weighted KL divergence for learning disentangled factors",
+    "tags": [
+      "vae",
+      "disentanglement",
+      "factors"
+    ]
+  },
+  {
+    "slug": "infovae",
+    "name": "InfoVAE",
+    "full": "Information Maximizing VAE",
+    "category": "disentanglement",
+    "description": "VAE with mutual information maximization for disentangled and informative representations",
+    "tags": [
+      "vae",
+      "disentanglement",
+      "information-theory"
+    ]
+  },
+  {
+    "slug": "tcvae",
+    "name": "TCVAE",
+    "full": "Total Correlation VAE",
+    "category": "disentanglement",
+    "description": "VAE that explicitly decomposes and minimizes total correlation for disentanglement",
+    "tags": [
+      "vae",
+      "disentanglement",
+      "total-correlation"
+    ]
+  },
+  {
+    "slug": "dipvae",
+    "name": "DIPVAE",
+    "full": "Disentangled Inferred Prior VAE",
+    "category": "disentanglement",
+    "description": "VAE that learns a factorial prior to encourage disentanglement",
+    "tags": [
+      "vae",
+      "disentanglement",
+      "factorial-prior"
+    ]
+  }
+]

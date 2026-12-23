@@ -86,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { getResourceLink, homepageLink, scportalAutoselectUrl, shellScportalSites } from '~/utils/publicGraph'
+import { homepageLink, resourcesUrl, shellScportalSites } from '~/utils/publicGraph'
 
 const year = useState('footer-year', () => new Date().getFullYear())
 
@@ -109,19 +109,19 @@ const quickLinks = [
   { to: '/explorer', label: 'Continuity Explorer' },
   { to: '/benchmarks', label: 'Evaluation Metrics' },
   { to: '/models', label: 'Model Catalog' },
+  { to: '/autoselect', label: 'AutoSelect' },
   { to: '/about', label: 'About' }
 ]
 
 const resources = [
   { label: homepageLink.name, href: homepageLink.canonical_url },
-  { label: 'AutoSelect', href: scportalAutoselectUrl },
+  { label: 'Index of data sets, metrics and methods', href: resourcesUrl },
   ...shellScportalSites.map((site) => ({
     label: site.name,
     href: site.canonical_url,
   })),
   { label: 'iAODE GitHub', href: 'https://github.com/PeterPonyu/iAODE' },
   { label: 'LAIOR GitHub', href: 'https://github.com/PeterPonyu/Liora' },
-  { label: 'Model Router · Local infrastructure', href: getResourceLink('model_router').href },
   { label: 'Profile', href: 'https://github.com/PeterPonyu' }
 ]
 </script>

@@ -76,8 +76,8 @@
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-xs uppercase tracking-widest text-primary-700 dark:text-primary-300">Dataset Browser</p>
-                  <h3 class="text-xl font-semibold text-dark-900 dark:text-white mt-2">iAODE and LAIOR datasets</h3>
-                  <p class="text-sm text-dark-600 dark:text-dark-400 mt-2">683 datasets across scATAC-seq and scRNA-seq.</p>
+                  <h3 class="text-xl font-semibold text-dark-900 dark:text-white mt-2">Public studies of the benchmarks</h3>
+                  <p class="text-sm text-dark-600 dark:text-dark-400 mt-2">{{ totals.studies }} scATAC-seq and scRNA-seq studies, each linked to every site that describes it.</p>
                 </div>
                 <span class="text-primary-700 dark:text-primary-300 text-2xl">→</span>
               </div>
@@ -91,7 +91,7 @@
                 <div>
                   <p class="text-xs uppercase tracking-widest text-accent-700 dark:text-accent-300">Continuity Explorer</p>
                   <h3 class="text-xl font-semibold text-dark-900 dark:text-white mt-2">Open continuity views</h3>
-                  <p class="text-sm text-dark-600 dark:text-dark-400 mt-2">Use the Continuity Explorer to compare PCA, UMAP, and t-SNE across simulated trajectories.</p>
+                  <p class="text-sm text-dark-600 dark:text-dark-400 mt-2">{{ totals.simulated }} simulated trajectories with known continuity show how each metric reacts.</p>
                 </div>
                 <span class="text-accent-700 dark:text-accent-300 text-2xl">→</span>
               </div>
@@ -124,11 +124,13 @@
 </template>
 
 <script setup lang="ts">
+import { models, totals } from '~/utils/publicIndex'
+
 const stats = [
-  { value: '683', label: 'Datasets', to: '/datasets' },
-  { value: '23', label: 'Models', to: '/models' },
-  { value: '24', label: 'Metrics', to: '/benchmarks' },
-  { value: '6', label: 'Categories', to: '/models' }
+  { value: totals.studies, label: 'Studies', to: '/datasets' },
+  { value: totals.simulated, label: 'Simulated runs', to: '/explorer' },
+  { value: totals.metrics, label: 'Metrics', to: '/benchmarks' },
+  { value: models.length, label: 'Models', to: '/models' }
 ]
 </script>
 

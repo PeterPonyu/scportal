@@ -142,6 +142,7 @@ const resolvePublicDestinationSite = (id: string): PublicDestinationSite => {
 export const homepageLink = resolvePublicDestinationSite(HOMEPAGE_ID)
 export const scportalLink = resolvePublicDestinationSite('scportal')
 export const scportalAutoselectUrl = `${normalizeCanonicalUrl(scportalLink.canonical_url)}autoselect/`
+export const resourcesUrl = `${normalizeCanonicalUrl(homepageLink.canonical_url)}resources/`
 export const lioraBenchmarkLink = resolvePublicDestinationSite('liora_benchmarks')
 export const lioraBenchmarksLink = lioraBenchmarkLink
 export const scccvgbenLink = resolvePublicDestinationSite('scccvgben')

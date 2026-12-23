@@ -1,7 +1,9 @@
 <template>
-  <div
-    class="group relative overflow-hidden rounded-2xl border border-dark-200/80 dark:border-dark-800 bg-white/90 dark:bg-dark-900/90 p-6 transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/10 hover:-translate-y-1 cursor-pointer"
-    @click="handleClick"
+  <NuxtLink
+    :to="to ?? href"
+    :target="to ? undefined : '_blank'"
+    :rel="to ? undefined : 'noopener noreferrer'"
+    class="group relative block overflow-hidden rounded-2xl border border-dark-200/80 dark:border-dark-800 bg-white/90 dark:bg-dark-900/90 p-6 transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/10 hover:-translate-y-1"
   >
     <!-- Icon -->
     <div
@@ -59,7 +61,7 @@
       class="absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-20 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
       :class="gradientClass"
     />
-  </div>
+  </NuxtLink>
 </template>
 
 <script setup lang="ts">
@@ -83,16 +85,6 @@ const props = withDefaults(defineProps<Props>(), {
   variant: 'primary',
   stats: () => []
 })
-
-const router = useRouter()
-
-function handleClick() {
-  if (props.to) {
-    router.push(props.to)
-  } else if (props.href) {
-    window.open(props.href, '_blank', 'noopener,noreferrer')
-  }
-}
 
 const iconBgClass = computed(() => {
   const variants = {

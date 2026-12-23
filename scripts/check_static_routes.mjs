@@ -62,7 +62,7 @@ for (const [file, required] of assetChecks) {
 const autoselectPath = resolve(root, '.output/public/autoselect/index.html')
 if (existsSync(autoselectPath)) {
   const autoselect = readFileSync(autoselectPath, 'utf8').toLowerCase()
-  for (const marker of ['published methods', 'synthetic evidence preview', 'model router', 'local infrastructure']) {
+  for (const marker of ['published methods', 'synthetic evidence preview']) {
     if (!autoselect.includes(marker)) {
       console.error(`FAIL asset autoselect/index.html: missing marker ${marker}`)
       failed = true

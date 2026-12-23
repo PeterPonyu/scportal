@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import { BASE_URL, PUBLIC_ROUTES, SITE_URL } from '../../config/site.ts'
-import { getResourceLink, getRouteDestinations, normalizeCanonicalUrl, publicGraphResources } from '../../app/utils/publicGraph.ts'
+import { getResourceLink, getRouteDestinations, normalizeCanonicalUrl, publicGraphResources, resourcesUrl } from '../../app/utils/publicGraph.ts'
 
 describe('public route contract', () => {
   it('keeps the public portal routes including AutoSelect', () => {
@@ -22,11 +22,12 @@ describe('public route contract', () => {
     assert.equal(normalizeCanonicalUrl('https://example.org/root///'), 'https://example.org/root/')
   })
 
-  it('exposes the local-only Model Router as a safe resource link', () => {
-    const resource = getResourceLink('model_router')
-    assert.equal(resource.href, 'https://github.com/PeterPonyu/model-router')
-    assert.equal(resource.availability, 'local_only')
-    assert.equal(resource.runtime_endpoint, null)
-    assert.equal(publicGraphResources.length, 1)
+  it('lists no resource that visitors cannot open', () => {
+    assert.deepEqual(publicGraphResources, [])
+    assert.throws(() => getResourceLink('model_router'), /missing resource/)
+  })
+
+  it('points to the index of all data sets, metrics and methods on the homepage', () => {
+    assert.equal(resourcesUrl, 'https://peterponyu.github.io/resources/')
   })
 })

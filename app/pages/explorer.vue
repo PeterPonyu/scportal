@@ -14,7 +14,7 @@
           Continuity Explorer
         </h1>
         <p class="text-dark-300 max-w-2xl text-lg">
-          SCPortal provides access to trajectory analysis tools for exploring embedding methods and continuity metrics.
+          Simulated trajectories with known continuity. They show how each latent-space metric of the benchmarks reacts.
         </p>
       </div>
     </div>
@@ -46,7 +46,7 @@
           </div>
           <h3 class="font-semibold text-dark-900 dark:text-white mb-2">Embedding Methods</h3>
           <p class="text-sm text-dark-600 dark:text-dark-400">
-            Visualize with PCA, UMAP, and t-SNE dimensionality reduction.
+            See every run in PCA and UMAP, coloured by pseudotime or cell type.
           </p>
         </div>
 
@@ -59,7 +59,7 @@
           </div>
           <h3 class="font-semibold text-dark-900 dark:text-white mb-2">Continuity Analysis</h3>
           <p class="text-sm text-dark-600 dark:text-dark-400">
-            Explore how continuity parameters affect structural preservation.
+            Move the continuity from 0.85 to 0.99 and read the six metrics of each run.
           </p>
         </div>
       </div>
@@ -85,7 +85,7 @@
             </div>
           </div>
           <p class="text-sm text-dark-600 dark:text-dark-400 mb-3">
-            Pre-computed single-cell simulation data for exploring embeddings and continuity metrics.
+            {{ totals.simulated }} pre-computed runs of 500 cells each, with their embeddings and metrics.
           </p>
           <span class="inline-flex items-center gap-2 text-sm font-medium text-accent-700 dark:text-accent-400">
             Launch Explorer
@@ -150,6 +150,20 @@
         </div>
       </div>
 
+      <!-- Metrics that the simulation explains -->
+      <div class="mb-12">
+        <h2 class="mb-2 text-2xl font-bold text-dark-900 dark:text-white">Metrics of the Simulation</h2>
+        <p class="mb-6 max-w-3xl text-dark-600 dark:text-dark-400">
+          The benchmark sites score latent spaces with these six metrics. The simulation shows what a high or low value means.
+        </p>
+        <dl class="divide-y divide-dark-200 rounded-2xl border border-dark-200 bg-white px-6 dark:divide-dark-800 dark:border-dark-800 dark:bg-dark-900">
+          <div v-for="metric in simulatedMetrics" :key="metric.id" class="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-3">
+            <dt class="w-56 font-medium text-dark-900 dark:text-white">{{ metric.name }}</dt>
+            <dd><SiteLinks :links="metric.links" /></dd>
+          </div>
+        </dl>
+      </div>
+
       <!-- About Section -->
       <div class="p-8 rounded-2xl bg-dark-50 dark:bg-dark-900 border border-dark-200 dark:border-dark-800">
         <h2 class="text-xl font-semibold text-dark-900 dark:text-white mb-4">About This Tool</h2>
@@ -174,6 +188,7 @@
 
 <script setup lang="ts">
 import { getRouteDestinations } from '~/utils/publicGraph'
+import { simulatedMetrics, totals } from '~/utils/publicIndex'
 
 // Page metadata
 useSeoMeta({
