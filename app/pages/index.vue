@@ -101,7 +101,7 @@ const words: Record<string, { to: string, text: string }> = {
   metrics: { to: '/benchmarks/', text: 'What each score measures, which direction is better, and where it is defined.' },
   methods: { to: '/models/', text: 'The 13 methods of the papers, and the methods, graph encoders and cell graphs they are compared with.' },
   choice: { to: '/autoselect/', text: 'A demonstration with made-up scores: say what counts for you and watch the order change.' },
-  code: { to: '/models/', text: 'The results are in the papers. Each of the 13 methods is a package; four more have no article.' }
+  code: { to: '/models/', text: 'The results are in the papers. Each of the 13 methods is a package; three of the four further packages have a preprint.' }
 }
 const list = steps.map((step) => ({
   ...step, ...words[step.id]!,
