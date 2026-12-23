@@ -1,6 +1,6 @@
 <template>
-  <section class="rounded-2xl border border-dark-200 bg-dark-50/70 p-4 dark:border-dark-800 dark:bg-dark-950/40" aria-label="Router receipt">
-    <h2 class="text-sm font-semibold text-dark-900 dark:text-white">Receipt</h2>
+  <section class="rounded-2xl border border-dark-200 bg-dark-50/70 p-4 dark:border-dark-800 dark:bg-dark-950/40" aria-label="Run details">
+    <h2 class="text-sm font-semibold text-dark-900 dark:text-white">Run details</h2>
     <dl class="mt-3 grid gap-3 text-sm">
       <div>
         <dt class="font-medium text-dark-500 dark:text-dark-400">Profile fingerprint</dt>

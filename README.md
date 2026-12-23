@@ -14,13 +14,9 @@ SCPortal provides a unified interface to access:
 
 - **iAODE Dataset Browser** ([https://peterponyu.github.io/iAODE/](https://peterponyu.github.io/iAODE/)) - Curated single-cell ATAC-seq and RNA-seq datasets in standardized 10X h5 format
 - **LAIOR Benchmarking Dashboard** ([https://peterponyu.github.io/liora-ui/](https://peterponyu.github.io/liora-ui/)) - Benchmarking results for single-cell VAE models
-- **AutoSelect** (static route `/scportal/autoselect/`; GitHub Pages deployment is CI-managed) - A fail-closed model-selection surface with a traceable bridge to the 13-publication thesis line
+- **AutoSelect** (static route `/scportal/autoselect/`; GitHub Pages deployment is CI-managed) - Suggests a method for a described task from a synthetic catalogue, and lists 13 published methods with paper and code
 
-The AutoSelect thesis bridge reports method identity, five scientific layers,
-configuration-template coverage, pin-contract checks, and evidence-release
-status. Its browser ranking remains on the synthetic release; the bridge is a
-software-resource/reproducibility layer and does not claim a new biological
-benchmark or universal leaderboard.
+The ranking uses synthetic data and makes no biological claim.
 
 ## External Resources
 
@@ -89,16 +85,7 @@ npm run generate
 npm run preview
 ```
 
-`npm run generate` first validates the router registry and builds the thesis
-bridge. The bridge requires the versioned, public-safe snapshots
-`data/thesis-bridge-runtime.json`, `data/thesis-bridge-chain.json`, and
-`data/thesis-bridge-scrl-binding.json`; this keeps
-an independent SCPortal checkout reproducible without a sibling thesis folder.
-When a thesis checkout is present, the build compares stable runtime and
-source-bound receipt summaries and fails closed on drift. The source-bound
-receipt records the exact `scrl-adapter-v1` call against the pinned `code/scRL`
-tree; it does not turn the public synthetic catalogue into an installable or
-biological-performance release.
+`npm run generate` first validates the method registry and then builds the pages.
 
 ## Deployment
 
@@ -111,8 +98,8 @@ Configuration: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
 ```
 scportal/
 ├── app/                 # Nuxt application and router/compiler modules
-├── data/                # Router registry and thesis bridge snapshots
-├── scripts/             # Asset, bridge, and rendered-page gates
+├── data/                # Method registry and list of published methods
+├── scripts/             # Asset builds and page checks
 ├── tests/               # Router, config, site, and UI contracts
 ├── public/
 │   └── favicon.svg

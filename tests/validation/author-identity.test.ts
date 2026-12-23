@@ -15,7 +15,7 @@ async function readJson(relative: string) {
 }
 
 describe('author catalog identity', () => {
-  it('registers exactly the 13 thesis instruments and no fixture methods', async () => {
+  it('registers exactly the 13 published methods and no fixture methods', async () => {
     const methods = await readJson('data/router/author/methods.json')
     const ids = methods.map((method: { id: string }) => method.id).sort()
     assert.deepEqual(ids, [...protocolMethods].sort())

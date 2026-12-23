@@ -1,0 +1,104 @@
+[
+  {
+    "id": "iVAE",
+    "topic": "Representation of cell states",
+    "paper_url": "https://doi.org/10.1186/s12915-025-02315-7",
+    "source_repo": "https://github.com/PeterPonyu/iVAE",
+    "site_ids": []
+  },
+  {
+    "id": "CCVGAE",
+    "topic": "Representation of cell states",
+    "paper_url": "https://doi.org/10.1016/j.array.2026.100808",
+    "source_repo": "https://github.com/PeterPonyu/CCVGAE",
+    "site_ids": []
+  },
+  {
+    "id": "LiVAE",
+    "topic": "Geometry of the latent space",
+    "paper_url": "https://doi.org/10.3389/fgene.2025.1713727",
+    "source_repo": "https://github.com/PeterPonyu/LiVAE",
+    "site_ids": []
+  },
+  {
+    "id": "GAHIB",
+    "topic": "Geometry of the latent space",
+    "paper_url": "https://doi.org/10.3389/fgene.2026.1863100",
+    "source_repo": "https://github.com/PeterPonyu/GAHIB",
+    "site_ids": [
+      "gahib_site"
+    ]
+  },
+  {
+    "id": "MCCVAE",
+    "topic": "Geometry of the latent space",
+    "paper_url": "https://doi.org/10.1016/j.bspc.2026.110376",
+    "source_repo": "https://github.com/PeterPonyu/MCCVAE",
+    "site_ids": [
+      "mccvae"
+    ]
+  },
+  {
+    "id": "GNODEVAE",
+    "topic": "Cell-state dynamics",
+    "paper_url": "https://doi.org/10.1186/s12864-025-11946-7",
+    "source_repo": "https://github.com/PeterPonyu/GNODEVAE",
+    "site_ids": []
+  },
+  {
+    "id": "CODE",
+    "topic": "Cell-state dynamics",
+    "paper_url": "https://doi.org/10.1016/j.compbiomed.2025.111115",
+    "source_repo": "https://github.com/PeterPonyu/CODE",
+    "site_ids": []
+  },
+  {
+    "id": "iAODE",
+    "topic": "Cell-state dynamics",
+    "paper_url": "https://doi.org/10.1038/s42003-026-09768-8",
+    "source_repo": "https://github.com/PeterPonyu/iAODE",
+    "site_ids": [
+      "iaode_pages"
+    ]
+  },
+  {
+    "id": "LAIOR",
+    "topic": "Cell-state dynamics",
+    "paper_url": "https://doi.org/10.3389/fgene.2026.1838613",
+    "source_repo": "https://github.com/PeterPonyu/Liora",
+    "site_ids": [
+      "liora_benchmarks"
+    ]
+  },
+  {
+    "id": "scRL",
+    "topic": "Lineage decisions",
+    "paper_url": "https://doi.org/10.3390/biology14060679",
+    "source_repo": "https://github.com/PeterPonyu/scRL",
+    "site_ids": []
+  },
+  {
+    "id": "scFocus",
+    "topic": "Lineage decisions",
+    "paper_url": "https://doi.org/10.1016/j.csbj.2025.04.036",
+    "source_repo": "https://github.com/PeterPonyu/scfocus",
+    "site_ids": []
+  },
+  {
+    "id": "CLOP-DiT",
+    "topic": "Generation and evaluation",
+    "paper_url": "https://doi.org/10.1016/j.array.2026.100934",
+    "source_repo": "https://github.com/PeterPonyu/CLOP-DiT",
+    "site_ids": []
+  },
+  {
+    "id": "scCCVGBen",
+    "topic": "Generation and evaluation",
+    "paper_url": "https://doi.org/10.3389/fgene.2026.1822168",
+    "source_repo": "https://github.com/PeterPonyu/scCCVGBen",
+    "site_ids": [
+      "scccvgben",
+      "scccvgben_atlas"
+    ]
+  }
+]

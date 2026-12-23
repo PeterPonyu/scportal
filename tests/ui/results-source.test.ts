@@ -93,7 +93,7 @@ describe('AutoSelect results source contract', () => {
     assert.equal(/universally best|the best method/i.test(card), false)
   })
 
-  it('ReceiptStrip shows fingerprint, release id, synthetic, and both digests', () => {
+  it('ReceiptStrip shows the fingerprint, release id, synthetic, and both digests', () => {
     const strip = readSource('app/components/autoselect/ReceiptStrip.vue')
     assert.match(strip, /profileFingerprint/)
     assert.match(strip, /release\.id|receipt\.release\.id/)

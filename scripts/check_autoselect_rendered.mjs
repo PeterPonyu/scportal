@@ -49,11 +49,11 @@ if (!html.includes('Synthetic evidence preview')) {
   fail('missing Synthetic evidence preview')
 }
 
-if (!html.includes('Thirteen publications, one traceable application layer')) {
-  fail('missing thesis integration heading')
+if (!html.includes('Published methods')) {
+  fail('missing the list of published methods')
 }
 
-for (const marker of ['Thirteen published method identities', 'Synthetic candidates', 'Model Router', 'Local infrastructure']) {
+for (const marker of ['Model Router', 'Local infrastructure']) {
   if (!html.includes(marker)) {
     fail(`missing scope/resource marker ${marker}`)
   }
@@ -61,52 +61,8 @@ for (const marker of ['Thirteen published method identities', 'Synthetic candida
 
 for (const methodId of ['iVAE', 'CCVGAE', 'LiVAE', 'GAHIB', 'MCCVAE', 'GNODEVAE', 'CODE', 'iAODE', 'LAIOR', 'scRL', 'scFocus', 'CLOP-DiT', 'scCCVGBen']) {
   if (!html.includes(methodId)) {
-    fail(`missing thesis method identity ${methodId}`)
+    fail(`missing method ${methodId}`)
   }
-}
-
-if (!html.includes('Resolved identities')) {
-  fail('missing thesis identity summary')
-}
-
-if (!html.includes('Admitted score cells')) {
-  fail('missing thesis evidence summary')
-}
-
-if (!html.includes('Config templates')) {
-  fail('missing thesis configuration summary')
-}
-
-if (!html.includes('Pinned distributions')) {
-  fail('missing thesis pin summary')
-}
-
-if (!html.includes('Pin contract matches')) {
-  fail('missing thesis contract summary')
-}
-
-if (!html.includes('Study groups')) {
-  fail('missing thesis study-group summary')
-}
-
-if (!html.includes('Evaluable holdouts')) {
-  fail('missing thesis holdout summary')
-}
-
-if (!html.includes('software_resource')) {
-  fail('missing fail-closed author claim status')
-}
-
-if (!html.includes('scRL receipt:') || !html.includes('scrl-adapter-v1')) {
-  fail('missing structured scRL adapter runtime receipt')
-}
-
-if (!html.includes('compiler binding:') || !html.includes('source_bound')) {
-  fail('missing verified source-bound scRL compiler binding')
-}
-
-if (!html.includes('execution:') || !html.includes('PASS')) {
-  fail('missing source-bound scRL execution receipt')
 }
 
 if (/type\s*=\s*["']file["']/.test(html)) {

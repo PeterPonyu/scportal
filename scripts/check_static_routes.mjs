@@ -15,7 +15,6 @@ const checks = [
 ]
 
 const assetChecks = [
-  ['router-data/thesis-bridge.json', ['"publicationCount": 13', '"chain":', '"runtime":']],
   ['router-evidence/claim-status.json', ['"evidenceVersion":', '"status":']],
   ['router-evidence/manifest.json', ['"evidenceVersion":', '"files":']],
   ['router-evidence/report.md', ['router-validation-v1', 'software_resource']],
@@ -63,7 +62,7 @@ for (const [file, required] of assetChecks) {
 const autoselectPath = resolve(root, '.output/public/autoselect/index.html')
 if (existsSync(autoselectPath)) {
   const autoselect = readFileSync(autoselectPath, 'utf8').toLowerCase()
-  for (const marker of ['thirteen published method identities', 'synthetic candidates', 'model router', 'local infrastructure']) {
+  for (const marker of ['published methods', 'synthetic evidence preview', 'model router', 'local infrastructure']) {
     if (!autoselect.includes(marker)) {
       console.error(`FAIL asset autoselect/index.html: missing marker ${marker}`)
       failed = true

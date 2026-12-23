@@ -48,8 +48,8 @@
       <AutoSelectShell @run="onRun" />
 
       <RelatedDestinations
-        title="Connected benchmark surfaces"
-        intro="The traceability layer links the benchmark companion and atlas without changing the synthetic ranking catalog."
+        title="Related benchmarks"
+        intro="The benchmark site and the atlas report results on real data; the ranking on this page uses synthetic data."
         :destinations="autoselectDestinations"
       />
 
@@ -58,11 +58,8 @@
           class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 rounded-3xl px-6 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
         >
           <span>
-            <span class="block text-xs font-semibold uppercase tracking-[0.18em] text-primary-700 dark:text-primary-300">
-              Provenance
-            </span>
-            <span class="mt-1 block text-base font-semibold text-dark-900 dark:text-white">
-              How this recommender traces back to the thesis
+            <span class="block text-base font-semibold text-dark-900 dark:text-white">
+              Published methods
             </span>
           </span>
           <span class="inline-flex items-center gap-2 text-sm font-medium text-dark-600 dark:text-dark-300">
@@ -81,9 +78,7 @@
           </span>
         </summary>
         <div class="px-3 pb-3 sm:px-4 sm:pb-4">
-          <ThesisMethodAtlas />
-          <div class="my-8 border-t border-dark-200 dark:border-dark-800" />
-          <ThesisIntegrationPanel />
+          <PublishedMethods />
         </div>
       </details>
     </div>
@@ -93,8 +88,7 @@
 <script setup lang="ts">
 import AutoSelectShell from '../../components/autoselect/AutoSelectShell.vue'
 import RelatedDestinations from '../../components/RelatedDestinations.vue'
-import ThesisMethodAtlas from '../../components/autoselect/ThesisMethodAtlas.vue'
-import ThesisIntegrationPanel from '../../components/autoselect/ThesisIntegrationPanel.vue'
+import PublishedMethods from '../../components/autoselect/PublishedMethods.vue'
 import type { TaskProfile } from '../../core/router/types'
 import { getRouteDestinations } from '../../utils/publicGraph'
 
