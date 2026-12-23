@@ -177,7 +177,7 @@ export const entries: Entry[] = [
   })),
   ...shapes.map((shape): Entry => ({
     id: shape.id, kind: 'simulated', name: shape.name, facts: `${shape.continuity.length} runs, continuity ${range(shape)}`, text: shapeText(shape),
-    links: [{ label: 'Show the runs', href: `/explorer/?shape=${shape.id}`, kind: 'simulated' }, { label: 'iAODE explorer', href: `${ORIGIN}iAODE/explorer/explorer/`, kind: 'simulated' }],
+    links: [{ label: 'Show the runs', href: `/explorer/?shape=${shape.id}`, kind: 'simulated' }, { label: 'iAODE explorer', href: `${ORIGIN}iAODE/explorer/`, kind: 'simulated' }],
     marks: shape.continuity.length, shade: 0.6, key: compact(shape.name),
     near: words(shape.type, shape.target, 'simulated simulation synthetic runs trajectory continuity', shape.type === 'cyclic' ? 'circle loop' : shape.type === 'discrete' ? 'clusters' : 'path'),
     far: words(shapeText(shape)),

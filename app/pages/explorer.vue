@@ -7,7 +7,7 @@
 
     <div class="f-stage">
       <RunExplorer v-model="picked" />
-      <p class="f-cap">First two principal components of {{ simulation.drawn }} cells of each run, every run scaled to its own box. Color: the place of a cell along the path. The metrics run from 0 at the bottom to 1 at the top. Cells and values are those of the <a class="f-link" href="https://peterponyu.github.io/iAODE/explorer/explorer/">iAODE explorer</a>.</p>
+      <p class="f-cap">First two principal components of {{ simulation.drawn }} cells of each run, every run scaled to its own box. Color: the place of a cell along the path. The metrics run from 0 at the bottom to 1 at the top. Cells and values are those of the <a class="f-link" href="https://peterponyu.github.io/iAODE/explorer/">iAODE explorer</a>.</p>
     </div>
 
     <section class="s-block f-two is-even">
