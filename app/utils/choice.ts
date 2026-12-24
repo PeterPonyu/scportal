@@ -4,28 +4,28 @@ import observations from '../../data/router/observations.synthetic.json' with { 
 import { filterCompatibleMethods } from '../core/router/constraints.ts'
 import type { MethodCapability, TaskProfile } from '../core/router/types.ts'
 
-// The demonstration on /autoselect/: three invented methods, made-up scores, and an order that follows the weights.
+// The demonstration on /autoselect/: three example methods with example scores, and an order that follows the weights.
 
 export const questions = [
-  { id: 'latent_representation', name: 'A map of the cells' },
-  { id: 'trajectory_reconstruction', name: 'The order along a path' },
-  { id: 'fate_decision', name: 'Where a cell will go' },
-  { id: 'lineage_contribution', name: 'Which lineage it serves' },
+  { id: 'latent_representation', name: 'Cell map' },
+  { id: 'trajectory_reconstruction', name: 'Trajectory order' },
+  { id: 'fate_decision', name: 'Cell fate' },
+  { id: 'lineage_contribution', name: 'Lineage contribution' },
 ] as const
 
 export const examples = [
-  { id: 'synthetic_linear_small', name: 'few cells on one path' },
-  { id: 'synthetic_branch_time', name: 'a path that forks' },
-  { id: 'synthetic_large_sparse', name: 'many cells, few counts' },
+  { id: 'synthetic_linear_small', name: 'small, one path' },
+  { id: 'synthetic_branch_time', name: 'branching path' },
+  { id: 'synthetic_large_sparse', name: 'large and sparse' },
 ] as const
 
 export const criteria = [
-  { id: 'intrinsic_geometry', name: 'Shape of the map', start: 4 },
+  { id: 'intrinsic_geometry', name: 'Latent geometry', start: 4 },
   { id: 'continuity_preservation', name: 'Continuity', start: 5 },
-  { id: 'trajectory_directionality', name: 'Direction of the path', start: 6 },
-  { id: 'seed_stability', name: 'Same result every time', start: 2 },
-  { id: 'marker_consistency', name: 'Fits the marker genes', start: 2 },
-  { id: 'runtime_minutes', name: 'Short run time', start: 1 },
+  { id: 'trajectory_directionality', name: 'Trajectory direction', start: 6 },
+  { id: 'seed_stability', name: 'Stability across runs', start: 2 },
+  { id: 'marker_consistency', name: 'Marker consistency', start: 2 },
+  { id: 'runtime_minutes', name: 'Run time', start: 1 },
 ] as const
 
 export const invented = [
@@ -60,7 +60,7 @@ export function rank(question: string, time: boolean, dataset: string, weights: 
     return {
       ...method, scores, place: 0,
       total: sum ? scores.reduce((total, score, at) => total + score.value * weights[at]!, 0) / sum : 0,
-      reason: why.includes('UNSUPPORTED_GOAL') ? 'does not answer this' : why.length ? 'needs time points' : '',
+      reason: why.includes('UNSUPPORTED_GOAL') ? 'does not fit the goal' : why.length ? 'needs time points' : '',
     }
   })
   const order = [...list].sort((a, b) => Number(!!a.reason) - Number(!!b.reason) || b.total - a.total)

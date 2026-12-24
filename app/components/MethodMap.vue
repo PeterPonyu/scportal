@@ -14,8 +14,8 @@
   </div>
   <p class="f-cap mm-cap">
     <template v-if="at"><b>{{ at.id }}</b> {{ at.title && `${at.title}.` }} {{ at.note }}<template v-if="places(at)"> On {{ places(at) }}.</template></template>
-    <template v-else-if="site">The methods in full color are on this site. The kinds of methods are buttons too; they shorten the lists below.</template>
-    <template v-else>Pick a site to see which methods it compares, or a kind of method to shorten the lists below.<span class="s-names"> A name leads to its row.</span></template>
+    <template v-else-if="site">Full color: methods on this site. Select a kind of method to filter the lists.</template>
+    <template v-else>Select a site or a kind of method to filter the lists.<span class="s-names"> A name leads to its row.</span></template>
   </p>
 </template>
 

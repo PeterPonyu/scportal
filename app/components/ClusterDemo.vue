@@ -1,6 +1,6 @@
 <template>
   <div class="cd">
-    <svg class="cd-cells" viewBox="-5.7 -5.5 11.4 9.6" role="img" :aria-label="`${size} made-up cells in three groups, ${apart} apart, ${wrong} percent with another label.`">
+    <svg class="cd-cells" viewBox="-5.7 -5.5 11.4 9.6" role="img" :aria-label="`${size} simulated cells in three groups, ${apart} apart, ${wrong} percent with another label.`">
       <path v-for="(cell, at) in cells" :key="at" :d="shapes[cell.label]" :class="`c${cell.cluster}`" :transform="`translate(${cell.x.toFixed(3)} ${cell.y.toFixed(3)})`" />
     </svg>
     <div class="cd-side">
@@ -28,7 +28,7 @@ import { ari, calinskiHarabasz, cluster, daviesBouldin, nmi, silhouette, type Po
 const size = 150, groups = 3
 const apart = ref(4.2), wrong = ref(10)
 
-// the same made-up cells every time: normal noise around three corners
+// the same simulated cells every time: normal noise around three corners
 let seed = 20
 const chance = () => {
   seed = (seed + 0x6D2B79F5) | 0

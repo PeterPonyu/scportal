@@ -1,8 +1,8 @@
 <template>
   <div class="f-wrap" data-kind="data">
     <div class="f-head-block s-head">
-      <h1>{{ studies.length }} public studies, by tissue</h1>
-      <p class="f-lead">The RNA and ATAC studies from GEO that these sites use. Pick a tissue, then narrow it down by assay, organism or site.</p>
+      <h1>{{ studies.length }} public studies by tissue</h1>
+      <p class="f-lead">RNA and ATAC studies from GEO. Filter by tissue, assay, organism or site.</p>
     </div>
 
     <div class="f-stage">
@@ -13,7 +13,7 @@
           <span class="ti-wells"><i v-for="study in row.studies" :key="study.id" class="f-well" :class="{ 'is-square': study.assay === 'ATAC', off: !fits.has(study.id) }" :data-kind="study.assay === 'ATAC' ? 'simulated' : 'data'" /></span>
         </button>
       </div>
-      <p class="f-cap">Round wells are RNA studies, square ones ATAC. The number is how many fit the filters below. Tissues were assigned by hand from the title and the samples of each study.</p>
+      <p class="f-cap">Round marks are RNA studies, square marks ATAC. The number counts the studies that fit the filters.</p>
     </div>
 
     <section ref="list" aria-labelledby="table">
@@ -64,9 +64,9 @@
           </tbody>
         </table>
       </div>
-      <p v-if="!found.length" class="s-none">No study fits all of these filters.</p>
+      <p v-if="!found.length" class="s-none">No study fits these filters.</p>
       <button v-if="found.length > first && !all" type="button" class="f-btn is-quiet s-more" @click="all = true">Show {{ found.length - first }} more</button>
-      <p class="f-cap">The number of a study leads to its record in GEO.<span class="s-wide"> A well in the column of a site leads to the study there.</span></p>
+      <p class="f-cap">A study number opens the GEO record.<span class="s-wide"> A mark in a site column opens the study on that site.</span></p>
     </section>
   </div>
 </template>
@@ -74,7 +74,7 @@
 <script setup lang="ts">
 import { organisms, search, studies, studySites, tissueName, tissues, type Study } from '~/utils/catalog'
 
-usePage('Data sets: 214 public single-cell studies by tissue', '214 public RNA and ATAC studies from GEO. Filter them by tissue, organism, assay and site, sort them, and open each one on every site that shows it.')
+usePage('Data sets: 214 public single-cell studies by tissue', '214 public RNA and ATAC studies from GEO, with filters for tissue, organism, assay and site.')
 
 const first = 40
 const start = { q: '', tissue: '', assay: '', organism: '', site: '', sort: 'id' }

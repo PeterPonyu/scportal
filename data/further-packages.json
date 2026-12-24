@@ -1,6 +1,6 @@
 {
-  "mocoo": { "note": "VAE for single-cell counts, with optional momentum contrast and neural ODE parts.", "words": "momentum contrast ODE regularized VAE velocity" },
-  "panode-dpmm": { "note": "Autoencoders regularized by a Dirichlet process mixture model.", "words": "DPMM" },
-  "panode-topic": { "note": "Topic models with flow matching, for interpretable cell representations.", "words": "topic FM" },
-  "scmetaintel": { "note": "Toolkit to find and download GEO data sets and to tidy up their metadata.", "words": "GEO metadata ontology search download" }
+  "mocoo": { "note": "Count-based VAE with momentum contrast and neural ODE modules.", "words": "momentum contrast ODE regularized VAE velocity" },
+  "panode-dpmm": { "note": "Autoencoders with a Dirichlet process mixture prior and flow-matching refinement.", "words": "DPMM" },
+  "panode-topic": { "note": "Neural topic models with flow-matching refinement.", "words": "topic FM" },
+  "scmetaintel": { "note": "Search for single-cell studies in GEO with local language models.", "words": "GEO metadata ontology search download" }
 }

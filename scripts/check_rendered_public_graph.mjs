@@ -161,7 +161,7 @@ for (const check of checks) {
   }
 
   if (check.routeId === 'autoselect') {
-    for (const required of ['Published methods', 'made-up scores']) {
+    for (const required of ['Published methods', 'example scores']) {
       if (!html.toLowerCase().includes(required.toLowerCase())) {
         failed = true
         console.error(`FAIL ${check.file}: missing AutoSelect scope marker ${required}`)

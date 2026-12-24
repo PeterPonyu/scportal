@@ -2,7 +2,7 @@
   <div class="ru">
     <div class="ru-sheet" @pointerleave="look = null">
       <template v-for="(one, row) in shapes" :key="one.id">
-        <p v-if="row === 0 || row === 7" class="ru-title"><b>{{ row ? 'Groups that grow together' : 'Paths' }}</b>, continuity from {{ one.continuity[0] }} on the left to {{ one.continuity.at(-1) }} on the right</p>
+        <p v-if="row === 0 || row === 7" class="ru-title"><b>{{ row ? 'Merging groups' : 'Paths' }}</b>, continuity from {{ one.continuity[0] }} on the left to {{ one.continuity.at(-1) }} on the right</p>
         <span class="ru-name" :class="{ 'is-on': row === shown.row }">{{ one.name }}</span>
         <div class="ru-line" @pointermove="onMove($event, row)" @click="onPick($event, row)">
           <canvas :ref="(canvas) => { sheet[row] = canvas as HTMLCanvasElement }" aria-hidden="true" />

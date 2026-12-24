@@ -1,19 +1,19 @@
 <template>
   <div class="ch">
     <div class="ch-ask">
-      <div role="group" aria-labelledby="ask-1"><p id="ask-1">I want to know</p>
+      <div role="group" aria-labelledby="ask-1"><p id="ask-1">Goal</p>
         <div class="f-seg"><button v-for="one in questions" :key="one.id" type="button" :aria-pressed="address.goal === one.id" @click="address.goal = one.id">{{ one.name }}</button></div>
       </div>
-      <div role="group" aria-labelledby="ask-2"><p id="ask-2">I have time points</p>
+      <div role="group" aria-labelledby="ask-2"><p id="ask-2">Time points</p>
         <div class="f-seg"><button type="button" :aria-pressed="address.time === 'yes'" @click="address.time = 'yes'">Yes</button><button type="button" :aria-pressed="address.time === 'no'" @click="address.time = 'no'">No</button></div>
       </div>
-      <div><label for="ask-3">My data look like</label>
+      <div><label for="ask-3">Data</label>
         <select id="ask-3" v-model="address.data" class="f-select"><option v-for="one in examples" :key="one.id" :value="one.id">{{ one.name }}</option></select>
       </div>
     </div>
 
     <div class="ch-row ch-head">
-      <p class="ch-how"><b>What counts for you?</b> <button type="button" class="f-link" @click="address.w = same">All the same</button> <button type="button" class="f-link" @click="address.w = start">Reset</button></p>
+      <p class="ch-how"><b>Weights</b> <button type="button" class="f-link" @click="address.w = same">Equal</button> <button type="button" class="f-link" @click="address.w = start">Reset</button></p>
       <div class="ch-rail">
         <p v-for="method in list" :key="method.id" class="ch-cell" :class="{ 'is-first': method.place === 0 && !method.reason, 'is-out': method.reason }" :style="{ '--at': method.place }">
           <b>Method {{ method.letter }}</b> <b v-if="!method.reason" class="ch-total f-num">{{ method.total.toFixed(3) }}</b><span>{{ method.reason || method.type }}</span>

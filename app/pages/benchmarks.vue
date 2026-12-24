@@ -1,13 +1,13 @@
 <template>
   <div class="f-wrap" data-kind="metrics">
     <div class="f-head-block s-head">
-      <h1>{{ metrics.length }} metrics, and what they measure</h1>
-      <p class="f-lead">Is a high value good or bad? Pull the made-up cells apart or give some of them another label, and see how five common cluster scores react. The list below explains every metric that the benchmark sites use.</p>
+      <h1>{{ metrics.length }} metrics for single-cell analysis</h1>
+      <p class="f-lead">What each metric measures, which direction is better, and where it is used. The example shows how five cluster scores respond to separation and to labels.</p>
     </div>
 
     <figure class="f-stage">
       <ClusterDemo />
-      <figcaption>Drawing, not data: 150 made-up cells. Color is the cluster that k-means finds, shape is the given label. ASW, DAV and CAL look only at the clusters. NMI and ARI compare clusters and labels, so they fall as soon as the labels disagree. A longer bar is better; DAV itself is better when it is low.</figcaption>
+      <figcaption>Example with 150 simulated cells. Color: k-means cluster; shape: given label. ASW, DAV and CAL score the clusters; NMI and ARI compare clusters with labels. A longer bar is better; for DAV, a lower value is better.</figcaption>
     </figure>
 
     <section class="s-block" aria-labelledby="all">
@@ -15,7 +15,7 @@
       <div class="f-filter">
         <div class="f-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-          <input v-model="address.q" type="search" autocomplete="off" spellcheck="false" placeholder="Name or idea, such as neighbors" aria-label="Search the metrics">
+          <input v-model="address.q" type="search" autocomplete="off" spellcheck="false" placeholder="Name or term, such as neighbors" aria-label="Search the metrics">
         </div>
         <select v-model="address.site" class="f-select" aria-label="Site">
           <option value="">On any site</option>
@@ -45,11 +45,11 @@
         </table>
       </div>
       <p v-else class="s-none">No metric fits.</p>
-      <p class="f-cap s-wide">A well in the column of a site leads to the place where the site explains or shows the metric.</p>
+      <p class="f-cap s-wide">A mark in a site column opens the metric on that site.</p>
     </section>
 
     <section class="s-block" aria-labelledby="sites">
-      <h2 id="sites">The benchmark sites</h2>
+      <h2 id="sites">Benchmark sites</h2>
       <div class="f-tablebox">
         <table class="f-table is-stack s-bench">
           <thead><tr><th>Site</th><th>Article</th><th class="is-num">RNA studies</th><th class="is-num">ATAC studies</th><th class="is-num">Metrics</th><th class="is-num">Methods</th></tr></thead>
@@ -62,7 +62,7 @@
           </tbody>
         </table>
       </div>
-      <p class="f-cap">Counted in the shared index of these sites. A study is one GEO number; a site can list several samples of it.</p>
+      <p class="f-cap">Studies are counted by GEO series.</p>
     </section>
   </div>
 </template>
@@ -70,7 +70,7 @@
 <script setup lang="ts">
 import { baselines, metricFamilies, metrics, metricSites, ownMethods, search, sites, studies } from '~/utils/catalog'
 
-usePage('Metrics: what 26 single-cell scores measure', '26 metrics for clusters, 2-D views, latent spaces and run time: what each one measures, which direction is better, and which benchmark site defines it.')
+usePage('26 metrics for single-cell analysis', '26 metrics for clusters, 2-D views, latent spaces and run time: definition, direction, range and the sites that use them.')
 
 const address = useAddress({ q: '', site: '' })
 const asked = computed(() => /[\p{L}\p{N}]/u.test(address.q) ? new Set(search(address.q).find((group) => group.kind === 'metrics')?.entries.map((entry) => entry.id)) : null)

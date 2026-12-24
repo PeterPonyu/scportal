@@ -1,15 +1,15 @@
 <template>
   <div class="f-wrap" data-kind="methods">
     <div class="f-head-block s-head">
-      <h1>{{ ownMethods.length }} methods, and {{ baselines.length }} to compare them with</h1>
-      <p class="f-lead">Each of the {{ ownMethods.length }} has an article, a package and its code. The benchmark sites compare them with other methods, graph encoders and cell graphs.</p>
+      <h1>{{ ownMethods.length }} published methods and {{ baselines.length }} baselines</h1>
+      <p class="f-lead">Papers, packages and code of the {{ ownMethods.length }} methods, with the methods, graph encoders and cell graphs they are compared with.</p>
     </div>
 
     <div class="f-stage">
       <div class="f-filter s-first">
         <div class="f-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-          <input v-model="address.q" type="search" autocomplete="off" spellcheck="false" placeholder="Name or idea, such as graph" aria-label="Search the methods">
+          <input v-model="address.q" type="search" autocomplete="off" spellcheck="false" placeholder="Name or term, such as graph" aria-label="Search the methods">
         </div>
         <div class="f-seg" role="group" aria-label="Compared on">
           <button v-for="one in places" :key="one.id" type="button" :aria-pressed="address.site === one.id" @click="address.site = one.id">{{ one.name }}</button>
@@ -18,10 +18,10 @@
       <MethodMap :fits="fits" :picked="address.group" :site="address.site" @group="address.group = address.group === $event ? '' : $event" @open="open" />
     </div>
 
-    <p class="s-count s-sum" role="status"><span><b class="f-num">{{ methods }}</b> {{ methods === 1 ? 'method' : 'methods' }}<template v-if="further.length">, <b class="f-num">{{ further.length }}</b> {{ further.length === 1 ? 'package' : 'packages' }} without an article</template></span> <button v-if="address.q || address.group || address.site" type="button" class="f-link" @click="address.q = address.group = address.site = ''">Show all</button></p>
+    <p class="s-count s-sum" role="status"><span><b class="f-num">{{ methods }}</b> {{ methods === 1 ? 'method' : 'methods' }}<template v-if="further.length">, <b class="f-num">{{ further.length }}</b> further {{ further.length === 1 ? 'package' : 'packages' }}</template></span> <button v-if="address.q || address.group || address.site" type="button" class="f-link" @click="address.q = address.group = address.site = ''">Show all</button></p>
 
     <section v-if="own.length" aria-labelledby="own">
-      <h2 id="own">Methods with an article</h2>
+      <h2 id="own">Published methods</h2>
       <div class="f-tablebox">
         <table class="f-table is-stack s-own">
           <thead><tr><th>Method</th><th>Article</th><th>Paper and code</th></tr></thead>
@@ -38,7 +38,7 @@
     </section>
 
     <section v-if="further.length" class="s-block" data-kind="code" aria-labelledby="packages">
-      <h2 id="packages">Packages without an article</h2>
+      <h2 id="packages">Further packages</h2>
       <div class="f-tablebox">
         <table class="f-table is-stack s-own">
           <thead class="s-hidden"><tr><th>Package</th><th>What it does</th><th>Site</th></tr></thead>
@@ -54,7 +54,7 @@
     </section>
 
     <section v-if="groups.length" class="s-block" aria-labelledby="others">
-      <h2 id="others">What they are compared with</h2>
+      <h2 id="others">Baselines, graph encoders and cell graphs</h2>
       <div class="f-tablebox">
         <table class="f-table is-stack s-others">
           <thead>
@@ -74,16 +74,16 @@
           </tbody>
         </table>
       </div>
-      <p class="f-cap">A well in the column of a site leads to the method there.</p>
+      <p class="f-cap">A mark in a site column opens the method on that site.</p>
     </section>
-    <p v-if="!methods && !further.length" class="s-none">Nothing fits. Try another word, or show all.</p>
+    <p v-if="!methods && !further.length" class="s-none">No match.</p>
   </div>
 </template>
 
 <script setup lang="ts">
 import { baselines, furtherPackages, methodGroups, methodSites, ownGroup, ownMethods, search, sites, slug, topics, type Link } from '~/utils/catalog'
 
-usePage('Methods: 13 with an article, and 54 to compare them with', 'The 13 single-cell methods with their papers, packages and code, and the 54 methods, graph encoders and cell graphs that the benchmark sites compare.')
+usePage('13 published single-cell methods and 54 baselines', 'Papers, packages and code of 13 single-cell methods, and the baselines, graph encoders and cell graphs they are compared with.')
 
 const address = useAddress({ q: '', group: '', site: '' })
 const places = [{ id: '', name: 'All sites' }, ...['laior', 'mccvae', 'cards', 'gahib'].map((id) => ({ id, name: id === 'cards' ? 'scCCVGBen' : sites[id]!.short }))]

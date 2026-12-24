@@ -24,7 +24,7 @@ describe('the demonstration of choosing a method', () => {
     assert.equal(order(without), 'BAC')
     assert.equal(without[2]!.reason, 'needs time points')
     assert.deepEqual(rank('fate_decision', false, 'synthetic_branch_time', start).map((method) => method.reason),
-      ['does not answer this', 'does not answer this', 'needs time points'])
+      ['does not fit the goal', 'does not fit the goal', 'needs time points'])
   })
   it('has scores for every example and question, and stays between 0 and 1', () => {
     for (const question of questions) for (const example of examples) for (const time of [true, false]) {

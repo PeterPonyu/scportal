@@ -20,8 +20,8 @@
     </div>
     <p class="f-cap pl-cap">
       <template v-if="current"><b>{{ current.entry.name }}</b> {{ current.facts }}. {{ current.entry.text }}</template>
-      <template v-else-if="lit">The marks in full color fit the search. Round marks are RNA studies, square ones ATAC.</template>
-      <template v-else>One mark for each record; pick one to read about it. Round marks are RNA studies, square ones ATAC. The stronger the color, the more sites show it; the 13 methods of the papers have the full color. Open marks are packages without an article.</template>
+      <template v-else-if="lit">Full color: matches. Round: RNA studies, square: ATAC.</template>
+      <template v-else>Each mark is a record; select one for details. Round: RNA studies, square: ATAC. Darker marks appear on more sites.</template>
     </p>
   </div>
 </template>
@@ -41,7 +41,7 @@ const papers = of('methods').filter((entry) => entry.links.some((link) => link.l
 const runs = new Map(of('simulated').map((entry) => [entry.id, entry]))
 const plates = [
   { kind: 'data', one: 'study', many: 'studies', to: '/datasets/', marks: single(of('data')) },
-  { kind: 'simulated', one: 'simulated run', many: 'simulated runs', to: '/explorer/', marks: shapes.flatMap((shape) => shape.continuity.map((level) => ({ shape, level }))).map(({ shape, level }, index) => ({ entry: runs.get(shape.id)!, index, shade: 0.6, facts: `A run with continuity ${level}` })) },
+  { kind: 'simulated', one: 'simulated trajectory', many: 'simulated trajectories', to: '/explorer/', marks: shapes.flatMap((shape) => shape.continuity.map((level) => ({ shape, level }))).map(({ shape, level }, index) => ({ entry: runs.get(shape.id)!, index, shade: 0.6, facts: `Continuity ${level}` })) },
   { kind: 'metrics', one: 'metric', many: 'metrics', to: '/benchmarks/', marks: single(of('metrics')) },
   { kind: 'methods', one: 'method', many: 'methods', to: '/models/', marks: single(of('methods')) },
   { kind: 'code', one: 'package', many: 'packages', to: '/models/#packages', marks: single([...papers, ...of('code')]) }

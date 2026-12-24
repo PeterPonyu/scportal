@@ -33,13 +33,13 @@ if (!/<title>[^<]*AutoSelect/i.test(html)) {
   fail('title must contain AutoSelect')
 }
 
-if (!/made-up scores/i.test(html)) {
+if (!/example scores/i.test(html)) {
   fail('the page must say that the scores of the demonstration are made up')
 }
 
 for (const name of ['Method A', 'Method B', 'Method C']) {
   if (!html.includes(name)) {
-    fail(`missing the invented ${name}`)
+    fail(`missing the example ${name}`)
   }
 }
 

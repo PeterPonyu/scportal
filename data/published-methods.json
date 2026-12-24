@@ -21,7 +21,7 @@
   },
   {
     "id": "LiVAE",
-    "topic": "Geometry of the latent space",
+    "topic": "Latent geometry",
     "title": "Lorentz-Regularized Interpretable VAE for Multi-Scale Single-Cell Transcriptomic and Epigenomic Embeddings",
     "journal": "Frontiers in Genetics",
     "year": 2026,
@@ -31,7 +31,7 @@
   },
   {
     "id": "GAHIB",
-    "topic": "Geometry of the latent space",
+    "topic": "Latent geometry",
     "title": "GAHIB: Graph Attention VAE with a Hyperbolic Information Bottleneck for Biologically Structured Single-Cell Representations",
     "journal": "Frontiers in Genetics",
     "year": 2026,
@@ -43,7 +43,7 @@
   },
   {
     "id": "MCCVAE",
-    "topic": "Geometry of the latent space",
+    "topic": "Latent geometry",
     "title": "Islands and bridges: Momentum contrastive coupling unifies discrete and continuous structure in single-cell omics",
     "journal": "Biomedical Signal Processing and Control",
     "year": 2026,

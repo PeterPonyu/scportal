@@ -78,7 +78,7 @@ export const shapeText = (shape: Shape): string => ({
   linear: 'Cells along one path.',
   branching: `One path that splits into ${count(shape)} branches.`,
   cyclic: `Cells that go round a circle ${count(shape)} times.`,
-  discrete: `${count(shape)} separate groups that grow together into ${{ linear: 'a line', branching: 'a branching', cyclic: 'a cycle' }[shape.target!]}.`,
+  discrete: `${count(shape)} separate groups that merge into ${{ linear: 'a line', branching: 'a branching', cyclic: 'a cycle' }[shape.target!]}.`,
 }[shape.type])
 export const range = (shape: Shape) => `${shape.continuity[0]} to ${shape.continuity.at(-1)}`
 

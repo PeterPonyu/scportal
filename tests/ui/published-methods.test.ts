@@ -42,6 +42,6 @@ describe('published methods', () => {
     assert.equal(topics.reduce((sum, topic) => sum + topic.methods.length, 0), expectedIds.length)
     const page = await readFile(resolve(import.meta.dirname, '../../app/pages/autoselect.vue'), 'utf8')
     assert.ok(page.indexOf('<ChoiceDemo') > 0 && page.indexOf('<ChoiceDemo') < page.indexOf('Published methods</h2>'))
-    assert.match(page, /made-up scores/i)
+    assert.match(page, /example scores/i)
   })
 })
