@@ -9,7 +9,7 @@
       "homepage": "Homepage",
       "scportal": "SCPortal",
       "liora_benchmarks": "LAIOR Benchmarks",
-      "mrna_intersection": "mRNA Intersection",
+      "mrna_intersection": "Mouse mRNA overlap",
       "iaode_pages": "iAODE Pages",
       "iaode_workspace": "iAODE Workspace",
       "mccvae": "MCCVAE",
@@ -126,7 +126,7 @@
     },
     {
       "id": "mrna_intersection",
-      "name": "mRNA Intersection",
+      "name": "Mouse mRNA overlap",
       "surface_kind": "pages",
       "surface_group": "mrna_intersection",
       "canonical_url": "https://peterponyu.github.io/mrnapp-intersection/",
