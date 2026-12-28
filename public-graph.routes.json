@@ -1,0 +1,34 @@
+{
+  "datasets": [
+    "iaode_pages",
+    "liora_benchmarks",
+    "mccvae",
+    "scccvgben",
+    "gahib_site"
+  ],
+  "benchmarks": [
+    "liora_benchmarks",
+    "mccvae",
+    "scccvgben",
+    "scccvgben_atlas",
+    "gahib_site",
+    "iaode_pages"
+  ],
+  "models": [
+    "liora_benchmarks",
+    "mccvae",
+    "scccvgben",
+    "scccvgben_atlas",
+    "gahib_site",
+    "iaode_pages"
+  ],
+  "explorer": [
+    "iaode_pages",
+    "liora_benchmarks",
+    "scccvgben_atlas"
+  ],
+  "autoselect": [
+    "scccvgben_atlas",
+    "scccvgben"
+  ]
+}

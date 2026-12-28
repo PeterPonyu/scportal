@@ -1,0 +1,5 @@
+{
+  "mocoo": { "note": "Count-based VAE with momentum contrast and neural ODE modules.", "words": "momentum contrast ODE regularized VAE velocity" },
+  "panode-dpmm": { "note": "Autoencoders with a Dirichlet process mixture prior and flow-matching refinement.", "words": "DPMM" },
+  "panode-topic": { "note": "Neural topic models with flow-matching refinement.", "words": "topic FM" }
+}

@@ -1,0 +1,337 @@
+{
+  "version": "2.0",
+  "graph": {
+    "identity_root": "homepage",
+    "discovery_hub": "scportal",
+    "homepage_mode": "curated",
+    "default_sitemap_policy": "indexable_only",
+    "naming_contract": {
+      "homepage": "Homepage",
+      "scportal": "SCPortal",
+      "liora_benchmarks": "LAIOR Benchmarks",
+      "iaode_pages": "iAODE Pages",
+      "iaode_workspace": "iAODE Workspace",
+      "mccvae": "MCCVAE",
+      "scccvgben": "scCCVGBen",
+      "scccvgben_atlas": "scCCVGBen Atlas",
+      "gahib_site": "GAHIB Companion Site"
+    }
+  },
+  "resources": [],
+  "sites": [
+    {
+      "id": "homepage",
+      "name": "Homepage",
+      "surface_kind": "pages",
+      "surface_group": "identity",
+      "canonical_url": "https://peterponyu.github.io/",
+      "role": "identity_root",
+      "availability": "public",
+      "indexing": {
+        "mode": "index_follow"
+      },
+      "visibility": {
+        "homepage": "hidden",
+        "homepage_order": null,
+        "scportal": "listed",
+        "sitemap": true
+      },
+      "related_sites": [
+        "scportal",
+        "liora_benchmarks",
+        "iaode_pages",
+        "mccvae",
+        "scccvgben",
+        "scccvgben_atlas",
+        "gahib_site"
+      ],
+      "source_repo": "PeterPonyu/PeterPonyu.github.io",
+      "deploy_repo": "PeterPonyu/PeterPonyu.github.io"
+    },
+    {
+      "id": "scportal",
+      "name": "SCPortal",
+      "surface_kind": "pages",
+      "surface_group": "identity",
+      "canonical_url": "https://peterponyu.github.io/scportal/",
+      "role": "discovery_hub",
+      "availability": "public",
+      "indexing": {
+        "mode": "index_follow"
+      },
+      "visibility": {
+        "homepage": "primary",
+        "homepage_order": 1,
+        "scportal": "hidden",
+        "sitemap": true
+      },
+      "presentation": {
+        "homepage": {
+          "kind": "Hub",
+          "badge": "Primary Entry",
+          "summary": "Canonical public discovery hub for datasets, benchmarks, models, and related tools.",
+          "cta_label": "Open SCPortal"
+        }
+      },
+      "related_sites": [
+        "homepage",
+        "liora_benchmarks",
+        "iaode_pages",
+        "mccvae",
+        "scccvgben",
+        "scccvgben_atlas",
+        "gahib_site"
+      ],
+      "source_repo": "PeterPonyu/scportal",
+      "deploy_repo": "PeterPonyu/scportal"
+    },
+    {
+      "id": "liora_benchmarks",
+      "name": "LAIOR Benchmarks",
+      "surface_kind": "pages",
+      "surface_group": "liora",
+      "canonical_url": "https://peterponyu.github.io/liora-ui/",
+      "role": "microsite",
+      "availability": "public",
+      "indexing": {
+        "mode": "index_follow"
+      },
+      "visibility": {
+        "homepage": "secondary",
+        "homepage_order": 1,
+        "scportal": "featured",
+        "sitemap": true
+      },
+      "presentation": {
+        "homepage": {
+          "kind": "Microsite",
+          "summary": "Focused benchmark destination for model summaries, datasets, and metric detail pages.",
+          "cta_label": "Open LAIOR Benchmarks"
+        }
+      },
+      "related_sites": [
+        "homepage",
+        "scportal",
+        "iaode_pages",
+        "mccvae",
+        "scccvgben",
+        "scccvgben_atlas",
+        "gahib_site"
+      ],
+      "source_repo": "PeterPonyu/liora-ui",
+      "deploy_repo": "PeterPonyu/liora-ui"
+    },
+    {
+      "id": "iaode_pages",
+      "name": "iAODE Pages",
+      "surface_kind": "pages",
+      "surface_group": "iaode",
+      "canonical_url": "https://peterponyu.github.io/iAODE/",
+      "role": "public_surface",
+      "availability": "public",
+      "indexing": {
+        "mode": "index_follow"
+      },
+      "visibility": {
+        "homepage": "secondary",
+        "homepage_order": 2,
+        "scportal": "listed",
+        "sitemap": true
+      },
+      "presentation": {
+        "homepage": {
+          "kind": "Public Surface",
+          "summary": "Simulated trajectories in the Continuity Explorer, 113 public studies in the dataset browser, and their statistics.",
+          "cta_label": "Open iAODE Pages"
+        }
+      },
+      "related_sites": [
+        "homepage",
+        "scportal",
+        "liora_benchmarks",
+        "iaode_workspace",
+        "mccvae",
+        "scccvgben",
+        "scccvgben_atlas",
+        "gahib_site"
+      ],
+      "source_repo": "PeterPonyu/iAODE",
+      "deploy_repo": "PeterPonyu/iAODE"
+    },
+    {
+      "id": "iaode_workspace",
+      "name": "iAODE Workspace",
+      "surface_kind": "workspace",
+      "surface_group": "iaode",
+      "canonical_url": null,
+      "workspace_path": "frontend/",
+      "role": "local_first_workspace",
+      "availability": "local_only",
+      "indexing": {
+        "mode": "noindex_nofollow"
+      },
+      "visibility": {
+        "homepage": "hidden",
+        "homepage_order": null,
+        "scportal": "hidden",
+        "sitemap": false
+      },
+      "presentation": {
+        "homepage": {
+          "boundary_note": "Kept off the homepage because it is a local-first workspace rather than a public hosted app surface."
+        }
+      },
+      "related_sites": [
+        "homepage",
+        "scportal",
+        "iaode_pages"
+      ],
+      "source_repo": "PeterPonyu/iAODE",
+      "deploy_repo": null
+    },
+    {
+      "id": "mccvae",
+      "name": "MCCVAE",
+      "surface_kind": "pages",
+      "surface_group": "mccvae",
+      "canonical_url": "https://peterponyu.github.io/MCCVAE/",
+      "role": "microsite",
+      "availability": "public",
+      "indexing": {
+        "mode": "index_follow"
+      },
+      "visibility": {
+        "homepage": "secondary",
+        "homepage_order": 6,
+        "scportal": "featured",
+        "sitemap": true
+      },
+      "presentation": {
+        "homepage": {
+          "kind": "Microsite",
+          "summary": "Portal of the MCCVAE benchmark: public scRNA-seq and scATAC-seq studies, 13 metrics and 29 baseline models.",
+          "cta_label": "Open MCCVAE"
+        }
+      },
+      "related_sites": [
+        "homepage",
+        "scportal",
+        "liora_benchmarks",
+        "iaode_pages",
+        "scccvgben",
+        "scccvgben_atlas",
+        "gahib_site"
+      ],
+      "source_repo": "PeterPonyu/MCCVAE",
+      "deploy_repo": "PeterPonyu/MCCVAE"
+    },
+    {
+      "id": "scccvgben",
+      "name": "scCCVGBen",
+      "surface_kind": "pages",
+      "surface_group": "scccvgben",
+      "canonical_url": "https://peterponyu.github.io/scccvgben-next/",
+      "role": "benchmark_resource",
+      "availability": "public",
+      "indexing": {
+        "mode": "index_follow"
+      },
+      "visibility": {
+        "homepage": "secondary",
+        "homepage_order": 3,
+        "scportal": "featured",
+        "sitemap": true
+      },
+      "presentation": {
+        "homepage": {
+          "kind": "Benchmark",
+          "summary": "Centroid-coupled VAE benchmark across 200 single-cell datasets (100 scRNA + 100 scATAC) with per-dataset metadata cards.",
+          "cta_label": "Open scCCVGBen"
+        }
+      },
+      "related_sites": [
+        "homepage",
+        "scportal",
+        "liora_benchmarks",
+        "iaode_pages",
+        "mccvae",
+        "scccvgben_atlas",
+        "gahib_site"
+      ],
+      "source_repo": "PeterPonyu/scCCVGBen",
+      "deploy_repo": "PeterPonyu/scccvgben-next"
+    },
+    {
+      "id": "scccvgben_atlas",
+      "name": "scCCVGBen Atlas",
+      "surface_kind": "pages",
+      "surface_group": "scccvgben",
+      "canonical_url": "https://peterponyu.github.io/scCCVGBen/",
+      "role": "documentation_atlas",
+      "availability": "public",
+      "indexing": {
+        "mode": "index_follow"
+      },
+      "visibility": {
+        "homepage": "secondary",
+        "homepage_order": 5,
+        "scportal": "featured",
+        "sitemap": true
+      },
+      "presentation": {
+        "homepage": {
+          "kind": "Documentation Atlas",
+          "summary": "Reference atlas for scCCVGBen datasets, methods, metrics, and the companion application.",
+          "cta_label": "Open scCCVGBen Atlas"
+        }
+      },
+      "related_sites": [
+        "homepage",
+        "scportal",
+        "liora_benchmarks",
+        "iaode_pages",
+        "mccvae",
+        "scccvgben",
+        "gahib_site"
+      ],
+      "source_repo": "PeterPonyu/scCCVGBen",
+      "deploy_repo": "PeterPonyu/scCCVGBen"
+    },
+    {
+      "id": "gahib_site",
+      "name": "GAHIB Companion Site",
+      "surface_kind": "pages",
+      "surface_group": "gahib",
+      "canonical_url": "https://peterponyu.github.io/gahib-site/",
+      "role": "microsite",
+      "availability": "public",
+      "indexing": {
+        "mode": "noindex_nofollow"
+      },
+      "visibility": {
+        "homepage": "secondary",
+        "homepage_order": 4,
+        "scportal": "featured",
+        "sitemap": false
+      },
+      "presentation": {
+        "homepage": {
+          "kind": "Microsite",
+          "summary": "Companion site for GAHIB, the graph-attention information-bottleneck framework, with method overview and online figures.",
+          "cta_label": "Open GAHIB Companion Site"
+        }
+      },
+      "related_sites": [
+        "homepage",
+        "scportal",
+        "liora_benchmarks",
+        "iaode_pages",
+        "mccvae",
+        "scccvgben",
+        "scccvgben_atlas"
+      ],
+      "source_repo": "PeterPonyu/gahib-site",
+      "deploy_repo": "PeterPonyu/gahib-site"
+    }
+  ]
+}

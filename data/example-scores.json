@@ -1,0 +1,107 @@
+{
+  "methods": {
+    "geometry_vae": {
+      "goals": [
+        "latent_representation",
+        "trajectory_reconstruction"
+      ],
+      "needsTimePoints": false
+    },
+    "graph_contrastive": {
+      "goals": [
+        "latent_representation",
+        "trajectory_reconstruction",
+        "lineage_contribution"
+      ],
+      "needsTimePoints": false
+    },
+    "neural_ode": {
+      "goals": [
+        "trajectory_reconstruction",
+        "fate_decision",
+        "lineage_contribution"
+      ],
+      "needsTimePoints": true
+    }
+  },
+  "scores": {
+    "synthetic_linear_small": {
+      "geometry_vae": {
+        "intrinsic_geometry": 0.93,
+        "continuity_preservation": 0.89,
+        "trajectory_directionality": 0.74,
+        "seed_stability": 0.91,
+        "marker_consistency": 0.82,
+        "runtime_minutes": 12
+      },
+      "graph_contrastive": {
+        "intrinsic_geometry": 0.85,
+        "continuity_preservation": 0.94,
+        "trajectory_directionality": 0.81,
+        "seed_stability": 0.87,
+        "marker_consistency": 0.88,
+        "runtime_minutes": 19
+      },
+      "neural_ode": {
+        "intrinsic_geometry": 0.79,
+        "continuity_preservation": 0.83,
+        "trajectory_directionality": 0.96,
+        "seed_stability": 0.78,
+        "marker_consistency": 0.91,
+        "runtime_minutes": 37
+      }
+    },
+    "synthetic_branch_time": {
+      "geometry_vae": {
+        "intrinsic_geometry": 0.86,
+        "continuity_preservation": 0.84,
+        "trajectory_directionality": 0.72,
+        "seed_stability": 0.88,
+        "marker_consistency": 0.79,
+        "runtime_minutes": 15
+      },
+      "graph_contrastive": {
+        "intrinsic_geometry": 0.82,
+        "continuity_preservation": 0.92,
+        "trajectory_directionality": 0.88,
+        "seed_stability": 0.85,
+        "marker_consistency": 0.86,
+        "runtime_minutes": 24
+      },
+      "neural_ode": {
+        "intrinsic_geometry": 0.77,
+        "continuity_preservation": 0.8,
+        "trajectory_directionality": 0.98,
+        "seed_stability": 0.76,
+        "marker_consistency": 0.93,
+        "runtime_minutes": 42
+      }
+    },
+    "synthetic_large_sparse": {
+      "geometry_vae": {
+        "intrinsic_geometry": 0.81,
+        "continuity_preservation": 0.78,
+        "trajectory_directionality": 0.69,
+        "seed_stability": 0.83,
+        "marker_consistency": 0.75,
+        "runtime_minutes": 31
+      },
+      "graph_contrastive": {
+        "intrinsic_geometry": 0.91,
+        "continuity_preservation": 0.9,
+        "trajectory_directionality": 0.86,
+        "seed_stability": 0.89,
+        "marker_consistency": 0.84,
+        "runtime_minutes": 28
+      },
+      "neural_ode": {
+        "intrinsic_geometry": 0.74,
+        "continuity_preservation": 0.82,
+        "trajectory_directionality": 0.95,
+        "seed_stability": 0.71,
+        "marker_consistency": 0.9,
+        "runtime_minutes": 55
+      }
+    }
+  }
+}

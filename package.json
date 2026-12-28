@@ -1,0 +1,53 @@
+{
+  "name": "scportal-hub",
+  "version": "1.0.0",
+  "description": "SCPortal: one search over the single-cell studies, metrics and methods of several public sites",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck",
+    "test": "node --experimental-strip-types --test tests/site/*.test.ts tests/ui/*.test.ts",
+    "build:simulated-runs": "node scripts/build_simulated_runs.mjs",
+    "validate:public-graph": "node scripts/validate_public_graph.mjs",
+    "check:public-graph": "npm run validate:public-graph && node scripts/check_public_graph_edges.mjs",
+    "check:static-routes": "node scripts/check_static_routes.mjs",
+    "check:rendered-public-graph": "node scripts/check_rendered_public_graph.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run check:public-graph && npm run generate && npm run check:static-routes && npm run check:rendered-public-graph && node scripts/check_autoselect_rendered.mjs"
+  },
+  "dependencies": {
+    "nuxt": "4.5.2",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.3",
+    "vue-tsc": "^3.3.11"
+  },
+  "engines": {
+    "node": ">=22.22.2 <23"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PeterPonyu/scportal.git"
+  },
+  "keywords": [
+    "single-cell",
+    "bioinformatics",
+    "scATAC-seq",
+    "scRNA-seq",
+    "benchmarking",
+    "nuxt",
+    "vue"
+  ],
+  "author": "Zeyu Fu",
+  "license": "MIT"
+}
